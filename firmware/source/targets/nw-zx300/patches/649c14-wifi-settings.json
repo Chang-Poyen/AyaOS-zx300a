@@ -1,0 +1,146 @@
+{
+  "description": "SD / HX variant. Keep Wi-Fi and Bluetooth effects. Omit the optional ZX500 switch.",
+  "before_sha256": "2559baa02eb6beb852ba5c1be7bf326436c183e7e58e989c84a131036d000181",
+  "after_sha256": "c0d5088d941a8fa6cbb6a80dcbc84f9b30e831e3d463042290c626e95e320ef0",
+  "edits": [
+    {
+      "start": 7,
+      "delete": 0,
+      "insert": [
+        "import \"file:///system/vendor/sony-peq/ui/i18n/PatchmanText.js\" as PmText\n"
+      ]
+    },
+    {
+      "start": 13,
+      "delete": 0,
+      "insert": [
+        "function openWifiPanel(){pmOpen(wifiPanelLoader)}\n",
+        "function openCassettePanel(){pmOpen(cassettePanelLoader)}\n",
+        "function pmOpen(l){if(pmFade.item)pmFade.item.open(l);else l.active=true}\n",
+        "function pmClose(l){if(pmFade.item)pmFade.item.close(l);else l.active=false}\n"
+      ]
+    },
+    {
+      "start": 14,
+      "delete": 0,
+      "insert": [
+        "if(cassettePanelLoader.active){\n",
+        "if(!cassettePanelLoader.item||cassettePanelLoader.item.close())pmClose(cassettePanelLoader)\n",
+        "return true\n",
+        "}\n",
+        "if(wifiPanelLoader.active){\n",
+        "if(!wifiPanelLoader.item||wifiPanelLoader.item.close())pmClose(wifiPanelLoader)\n",
+        "return true\n",
+        "}\n"
+      ]
+    },
+    {
+      "start": 15,
+      "delete": 1,
+      "insert": [
+        "if(!sortPanelLoader.item || !sortPanelLoader.item.saving)pmClose(sortPanelLoader)\n"
+      ]
+    },
+    {
+      "start": 19,
+      "delete": 1,
+      "insert": [
+        "pmClose(peqPanelLoader)\n"
+      ]
+    },
+    {
+      "start": 102,
+      "delete": 1,
+      "insert": [
+        "readonly property int flickableAreaMaxHeight:574\n"
+      ]
+    },
+    {
+      "start": 315,
+      "delete": 3,
+      "insert": [
+        "title:PmText.t(\"Sorting Options\")+viewstyle.empty_string\n",
+        "description:PmText.t(\"Album order inside an artist\")+viewstyle.empty_string\n",
+        "onClicked:pmOpen(sortPanelLoader)\n"
+      ]
+    },
+    {
+      "start": 323,
+      "delete": 11,
+      "insert": [
+        "Loader{source:\"file:///system/vendor/sony-peq/ui/cassette/CassetteRow.qml\";onLoaded:item.attach(rootSetting)}\n"
+      ]
+    },
+    {
+      "start": 342,
+      "delete": 2,
+      "insert": [
+        "title:PmText.t(\"Parametric EQ\")+viewstyle.empty_string\n",
+        "description:PmText.t(\"On / Off and .txt profiles\")+viewstyle.empty_string\n"
+      ]
+    },
+    {
+      "start": 345,
+      "delete": 1,
+      "insert": [
+        "onClicked:pmOpen(peqPanelLoader)\n"
+      ]
+    },
+    {
+      "start": 368,
+      "delete": 3,
+      "insert": [
+        "checked:isSourceDirectOn||pmLlOn\n",
+        "enabled:!is_usb_audio_connect&&!pmLlOn\n",
+        "checkboxHideWhenDisabled:!pmLlOn\n"
+      ]
+    },
+    {
+      "start": 406,
+      "delete": 0,
+      "insert": [
+        "Loader{source:\"file:///system/vendor/sony-peq/ui/dsee/BtEffectsRow.qml\";onLoaded:item.attach(rootSetting)}\n"
+      ]
+    },
+    {
+      "start": 556,
+      "delete": 0,
+      "insert": [
+        "Loader{source:\"file:///system/vendor/sony-peq/ui/wifi/WifiRows.qml\";onLoaded:item.attach(rootSetting)}\n"
+      ]
+    },
+    {
+      "start": 678,
+      "delete": 1,
+      "insert": [
+        "onLoaded:item.closed.connect(function(){pmClose(peqPanelLoader)})\n"
+      ]
+    },
+    {
+      "start": 686,
+      "delete": 1,
+      "insert": [
+        "onLoaded:item.closed.connect(function(){pmClose(sortPanelLoader)})\n",
+        "}\n",
+        "Loader{\n",
+        "id:wifiPanelLoader\n",
+        "anchors.fill:parent\n",
+        "z:1002\n",
+        "active:false\n",
+        "source:\"file:///system/vendor/sony-peq/ui/wifi/WifiPanel.qml\"\n",
+        "onLoaded:item.closed.connect(function(){pmClose(wifiPanelLoader)})\n",
+        "}\n",
+        "property bool pmLlOn:pmLl.item?pmLl.item.on:false\n",
+        "Loader{id:pmLl;source:\"file:///system/vendor/sony-peq/ui/usbdac/UsbDacDirect.qml\"}\n",
+        "Loader{id:pmFade;source:\"file:///system/vendor/sony-peq/ui/settings/PanelFade.qml\";onLoaded:item.attach(rootSetting,blindState,controller)}\n",
+        "Loader{\n",
+        "id:cassettePanelLoader\n",
+        "anchors.fill:parent\n",
+        "z:1002\n",
+        "active:false\n",
+        "source:\"file:///system/vendor/sony-peq/ui/cassette/CassettePanel.qml\"\n",
+        "onLoaded:item.closed.connect(function(){pmClose(cassettePanelLoader)})\n"
+      ]
+    }
+  ]
+}

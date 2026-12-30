@@ -1,0 +1,11 @@
+# Keep the original bytes of files used by the firmware and SDK checksums.
+* -text
+*.png binary
+*.a binary
+*.bin binary
+*.ko binary
+*.flac binary
+*.m4a binary
+sdl-arm/** linguist-vendored
+firmware/source/third_party/** linguist-vendored
+firmware/source/targets/nw-zx300/bin/** linguist-vendored

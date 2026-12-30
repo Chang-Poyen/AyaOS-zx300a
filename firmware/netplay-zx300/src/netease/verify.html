@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16191f">
+<title>網易雲音樂 · Walkman 登入</title>
+<style>
+*{box-sizing:border-box}body{background:#111318;color:#f4f5f8;font:17px/1.6 -apple-system,"PingFang TC",system-ui,sans-serif;margin:0}
+main{margin:0 auto;padding:clamp(30px,9vh,88px) 23px 28px;max-width:470px}
+header{display:flex;align-items:center;gap:11px;color:#bcc4d1;font-size:14px;letter-spacing:.04em}
+header svg{width:30px;height:30px}h1{font-size:30px;line-height:1.3;margin:24px 0 12px;letter-spacing:.02em}
+p{margin:0;color:#bac1cd}section{background:#1e222a;border-radius:18px;padding:22px;margin-top:30px;border:1px solid #30353d}
+.steps{display:flex;gap:6px;margin:18px 0 8px}.steps i{flex:1;background:#e8646d;border-radius:4px;height:4px}.steps i:first-child{background:#82d6c2}
+small{font-size:14px;display:block;color:#afb7c4}strong{font-size:17px;font-weight:600}
+button{width:100%;border:0;padding:15px 6px;border-radius:12px;font:inherit;font-weight:600;color:#1e0d0d;background:#ff8d91;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.55}button:focus-visible{outline:3px solid white;outline-offset:4px}
+#status{font-size:16px;margin:10px 0 19px;min-height:3.1em}footer{display:flex;gap:9px;margin-top:22px}footer svg{width:18px;flex:none;height:22px}
+#captcha{margin:0 auto}main[data-done] strong{color:#8ce1c9}main[data-done] .steps i{background:#82d6c2}
+</style>
+</head>
+<body>
+<main>
+<header><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="14" stroke="#ff858c" stroke-width="2"/><path d="M6 15v1m4-6v10m5-14v18m5-13v8m4-5v2" stroke="#ff858c" stroke-width="2.5" stroke-linecap="round"/></svg>AyaOS · NW-ZX300A</header>
+<h1>完成網易雲音樂登入</h1>
+<p>請保持手機與 Walkman 連上同一個可信任的 Wi-Fi，並讓播放器停留在驗證畫面。</p>
+<section><strong id="step">第 2 步　網易安全驗證</strong>
+<div class="steps" aria-hidden="true"><i></i><i></i></div>
+<p id="status" role="status">點下方按鈕，親自完成網易的驗證。完成後請在 Walkman 上確認登入結果。</p>
+<button id="go" type="button">開始驗證</button></section>
+<footer><svg viewBox="0 0 20 24" fill="none" stroke="#8adeca" stroke-width="1.6" aria-hidden="true"><path d="M10 2 2 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m6 12 3 3 5-6"/></svg>
+<small>此頁由你的 Walkman 提供。無需輸入帳號、密碼或簡訊驗證碼。若有人要求提供這些資料，請直接關閉頁面。</small></footer>
+</main>
+<div id="captcha"></div>
+<script>
+(() => {
+  'use strict';
+  const path=location.pathname, go=document.getElementById('go'), status=document.getElementById('status');
+  if(!/^\/v\/[a-f0-9]{48}\/$/.test(path)){go.hidden=true;status.textContent='請重新掃描 Walkman 上的驗證碼。';return;}
+  // Remove the temporary path from browser history before loading the official widget.
+  try{history.replaceState(null,'','/');}catch(_){}
+  let widget=null,done=false,posting=false,version=0;
+  const again=msg=>{if(done||posting)return;go.disabled=false;go.textContent='重新驗證';status.textContent=msg;};
+  function load(){
+    if(typeof window.initNECaptcha==='function')return Promise.resolve();
+    return new Promise((ok,fail)=>{
+      const tag=document.createElement('script');
+      const timer=setTimeout(()=>{tag.remove();fail();},12000);
+      tag.src='https://cstaticdun.126.net/load.min.js';
+      tag.referrerPolicy='no-referrer';
+      tag.onload=()=>{clearTimeout(timer);if(typeof window.initNECaptcha==='function')ok();else fail();};
+      tag.onerror=()=>{clearTimeout(timer);tag.remove();fail();};
+      document.head.appendChild(tag);
+    });
+  }
+  function finish(title,message,ok){
+    done=true;go.hidden=true;document.getElementById('step').textContent=title;
+    status.textContent=message;if(ok)document.querySelector('main').setAttribute('data-done','');
+  }
+  async function deliver(n,err,result){
+    if(done||posting||n!==version)return;
+    if(err||!result||typeof result.validate!=='string'||!result.validate){again('驗證未完成，請再試一次。');return;}
+    posting=true;go.disabled=true;status.textContent='正在傳回這台 Walkman…';
+    const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),7000);
+    try{
+      const reply=await fetch(path+'complete',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({validate:result.validate}),signal:ctrl.signal,mode:'same-origin',credentials:'omit',
+        redirect:'error',cache:'no-store',referrerPolicy:'origin'});
+      if(!reply.ok || await reply.text()!=='accepted')throw Error();
+      finish('已送回 Walkman','可以關閉此頁。請在播放器上確認是否顯示「登入成功」。',true);
+    }catch(_){finish('連線已結束','請查看播放器的登入結果。若仍在等待，請重新取得驗證碼。',false);}
+    finally{clearTimeout(timeout);}
+  }
+  go.onclick=async()=>{
+    if(go.disabled||posting||done)return;
+    const n=++version;go.disabled=true;status.textContent='正在載入網易驗證元件…';
+    try{
+      if(widget&&widget.destroy)widget.destroy();widget=null;
+      await load();
+      await new Promise((ok,fail)=>{
+        let expired=false;
+        const timeout=setTimeout(()=>{expired=true;fail();},15000);
+        window.initNECaptcha({captchaId:'73a18dc827b24b18ad0783701a75277d',element:'#captcha',mode:'popup',
+          width:Math.max(240,Math.min(320,window.innerWidth-32))+'px',protocol:'https',
+          onVerify:(err,data)=>deliver(n,err,data),onClose:()=>{if(n===version)again('驗證尚未完成，可以再試一次。');}},
+          instance=>{clearTimeout(timeout);if(expired||n!==version)return;widget=instance;ok();},
+          ()=>{clearTimeout(timeout);fail();});
+      });
+      if(n!==version||done)return;
+      status.textContent='請在彈出的網易視窗完成驗證。';
+      widget.popUp();
+    }catch(_){again('網易驗證元件無法載入。請檢查網路，或用手機的 Safari 或 Chrome 重新掃碼。');}
+  };
+})();
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+[package]
+name = "aya-apps"
+description = "AyaOS local SD application manager for the NW-ZX300A"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+ring = "0.17.14"
+libc = "0.2.191"
+base64 = "0.22.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+codegen-units = 1
+lto = true
+strip = true
