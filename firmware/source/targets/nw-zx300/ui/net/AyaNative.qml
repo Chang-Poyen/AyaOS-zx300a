@@ -1,4 +1,5 @@
 import QtQuick 2.3
+import "AyaDesk.js" as Desk
 
 Rectangle {
     id: bridge
@@ -18,7 +19,7 @@ Rectangle {
     property var request: null
     property var reader: null
     property string failure: ""
-    property string message: "正在讀取畫面…"
+    property string message: "Loading app display…"
     readonly property bool ready: active && received === seq && frame.status === Image.Ready
 
     function writeFile(name, data) {
@@ -46,13 +47,13 @@ Rectangle {
         stop()
         failure = code
         var descriptions = {
-            OFFLINE: "找不到啟動器。請確認 服務 已啟動，並且介面可讀寫暫存目錄。",
-            IMAGE: "卡上的 程式 檔案缺失，或與啟動器的版本不同。",
-            DENIED: "記憶卡禁止執行程式，或目前帳號沒有執行權限。",
-            EXEC: "系統無法執行這個 ARM 程式。",
-            CHILD: "程式 已意外結束。",
-            FRAME: "無法讀取 應用畫面。",
-            TIMEOUT: "等待 程式 回應逾時，已停止這次連線。"
+            OFFLINE: "Launcher unavailable. Check the service and temporary folder permissions.",
+            IMAGE: "Missing or incompatible app files on the card.",
+            DENIED: "The card or account does not allow this app to run.",
+            EXEC: "Cannot run this ARM app.",
+            CHILD: "The app quit unexpectedly.",
+            FRAME: "Cannot read the app display.",
+            TIMEOUT: "The app stopped responding. The session has ended."
         }
         message = descriptions[code] || descriptions.OFFLINE
     }
@@ -133,13 +134,13 @@ Rectangle {
         }
         Text {
             width: parent.width; horizontalAlignment: Text.AlignHCenter
-            text: bridge.message; wrapMode: Text.Wrap; color: "#f1f5fa"; font.pixelSize: 23
+            text: Desk.t(bridge.message) + (typeof viewstyle !== "undefined" && viewstyle ? viewstyle.empty_string : ""); wrapMode: Text.Wrap; color: "#f1f5fa"; font.pixelSize: 23
         }
         Rectangle {
             objectName: "ayaReturn"
             anchors.horizontalCenter: parent.horizontalCenter
             width: 265; height: 66; radius: 12; color: "#77e3c8"
-            Text { anchors.centerIn: parent; color: "#0d1722"; text: "返回 Walkman"; font.pixelSize: 23 }
+            Text { anchors.centerIn: parent; color: "#0d1722"; text: Desk.t("Back to Walkman") + (typeof viewstyle !== "undefined" && viewstyle ? viewstyle.empty_string : ""); font.pixelSize: 23 }
             MouseArea { anchors.fill: parent; onClicked: { bridge.stop(); bridge.returnToSony() } }
         }
     }

@@ -15,8 +15,8 @@ var LIST = ["English", "Japanese", "ChinesePinyin", "ChineseCangjie", "Zhuyin"]
 var SONY_DEFAULT = "Japanese"
 
 var T = {}
-T["Zhuyin"] = ["注音", "注音"]
-T[", "] = ["、", "、"]
+T["Zhuyin"] = ["注音", "注音", "注音"]
+T[", "] = ["、", "、", "、"]
 
 var forcedChinese = -1      // tests: forceChinese()
 function forceChinese(on) { forcedChinese = on === -1 ? -1 : on ? 1 : 0 }

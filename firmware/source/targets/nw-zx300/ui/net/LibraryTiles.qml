@@ -3,7 +3,7 @@ import "AyaDesk.js" as Desk
 import "qrc:/parts"
 import "NetText.js" as Tn
 
-// Extra Home library tiles (YouTube Music, DLNA, card emulator)
+// Extra Home library tiles and SD app shortcuts
 Item {
     id: tiles
     objectName: "patchmanNetTiles"
@@ -18,9 +18,12 @@ Item {
         { key: "dlna", label: "DLNA", image: "net_receiver" },
         // card emulator (ui/nfc)
         { key: "nfc", label: "Card emulator", image: "net_card" },
-        { key: "sdapps", label: "SD 應用", image: "net_sdapps" }
+        { key: "sdapps", label: "SD Apps", image: "net_sdapps" }
     ]
-    function labelOf(d) { return d.aya ? d.label : Tn.t(d.label) }
+    function labelOf(d) {
+        if (d.aya) return Desk.appName(d.key.slice(4), d.label)
+        return d.key === "sdapps" ? Desk.t(d.label) : Tn.t(d.label)
+    }
     // tile ids in the grid (Sony's are small, -1 = none)
     readonly property int firstId: 9000
     // Sony's tile colour (Walkman One: COL in CFW/settings.txt)
@@ -136,7 +139,7 @@ Item {
         if (e < 0) return grid.list.get(slot < 0 ? slot : sonyIndex(slot))
         var d = entries[e], img = imageDir + d.image
         if (d.aya) return {id:firstId + e, file_name:d.icon, pressed_file_name:d.pressed,
-                            selected_file_name:d.pressed, back_color:backColor, icon_name:d.label}
+                            selected_file_name:d.pressed, back_color:backColor, icon_name:labelOf(d)}
         return { id: firstId + e, file_name: img + "_normal.png", pressed_file_name: img + "_pressed.png",
                  selected_file_name: img + "_pressed.png", back_color: backColor, icon_name: labelOf(d) }
     }

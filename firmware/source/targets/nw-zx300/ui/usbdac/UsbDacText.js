@@ -6,8 +6,8 @@ var SONY = "Sony's sound processing"
 var DIRECT = "Direct: low latency"
 
 var T = {}
-T[SONY] = ["Sony 音效處理", "ソニーの音質処理"]
-T[DIRECT] = ["Direct：低延遲", "Direct：低遅延"]
+T[SONY] = ["Sony 音效處理", "ソニーの音質処理", "Sony 音效处理"]
+T[DIRECT] = ["Direct：低延遲", "Direct：低遅延", "Direct 低延迟"]
 
 function sony() { return Tr.pick(T, SONY) }
 function direct() { return Tr.pick(T, DIRECT) }
@@ -16,10 +16,11 @@ function direct() { return Tr.pick(T, DIRECT) }
 var MODE = "Direct Mode"
 var MODE_ROW = "Low latency: the computer's audio\ngoes straight to the DAC, without\nSony's sound processing. Off: DSEE,\nEQ and the other effects apply."
 var MODE_OFF = "Not available: Sony's own USB DAC\nis in use."
-T[MODE] = ["Direct 模式", "Directモード"]
+T[MODE] = ["Direct 模式", "Directモード", "Direct 模式"]
 T[MODE_ROW] = ["低延遲：電腦音訊直接送至 DAC，\n不經 Sony 音效處理。關閉時套用\nDSEE、等化器等音效。",
-               "低遅延：パソコンの音声をDACへ\n直接送ります（ソニーの音質処理\nなし）。オフ：DSEE、イコライザー\nなどの音質処理が有効になります。"]
-T[MODE_OFF] = ["無法使用：目前使用 Sony 原廠\nUSB DAC。", "使用できません：ソニー本来の\nUSB DACを使用中です。"]
+               "低遅延：パソコンの音声をDACへ\n直接送ります（ソニーの音質処理\nなし）。オフ：DSEE、イコライザー\nなどの音質処理が有効になります。",
+               "低延迟模式下，电脑音频直达 DAC，\n不经 Sony 音效处理。关闭后启用\nDSEE、均衡器等音效。"]
+T[MODE_OFF] = ["無法使用：目前使用 Sony 原廠\nUSB DAC。", "使用できません：ソニー本来の\nUSB DACを使用中です。", "暂不可用。当前使用 Sony 原厂\nUSB DAC。"]
 
 function mode() { return Tr.pick(T, MODE) }
 function modeRow(available) { return Tr.pick(T, available ? MODE_ROW : MODE_OFF) }

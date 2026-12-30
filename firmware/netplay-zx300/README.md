@@ -124,13 +124,14 @@ end): SIGUSR1 to sstrack, which reads its pipe away and drops its track's queue 
 before kept to put back) and `repeat off|one|all`; state fields `shuffle`, `repeat`; both in
 netplay.conf. The serve loop wakes every 0.2 s while playing, paused or loading.
 
-**Languages (r36).** The QML shows its own text in Sony's language (English, Traditional Chinese,
-Japanese: source/targets/nw-zx300/ui/net/NetText.js on ui/i18n/Tr.js) and translates netplayd's
+**Languages (AyaOS).** The QML follows Sony's UI language (English, Simplified Chinese,
+Traditional Chinese or Japanese) via `ui/net/NetText.js` and `ui/i18n/Tr.js`. It translates netplayd's
 English text it knows (page titles, its library's section names, playback errors, the sign-in
-progress). YouTube's own text comes in that language from YouTube: the QML sends `lang en|ja|zh-TW`
+progress). YouTube's own text comes in that language from YouTube: the QML sends `lang en|ja|zh-CN|zh-TW`
 when it differs from the state's `lang`, netplayd uses it as InnerTube's `hl` and keeps it in
-netplay.conf (`lang=`). The pairing page (pair.html, in the phone's or computer's browser) is
-English.
+netplay.conf (`lang=`). The YouTube pairing page and NetEase verification page use the same
+language. Unsupported language codes fall back to English. Song titles, artist names,
+account details and other provider data keep their original spelling.
 
 **USB awake (r27; moved out 2026-12-01).** With the screen off the Walkman's autosleep suspended even
 with a computer connected, and suspending turned the USB PHY off (adb and mass storage dropped).

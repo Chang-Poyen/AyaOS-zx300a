@@ -2,7 +2,7 @@
   "name": "AyaOS",
   "version": "1.5.1-stable",
   "port": "nw-zx300",
-  "build": "ayaos-nw-zx300-r43-sd-hx-apps1-2026.12.30.1529",
+  "build": "ayaos-nw-zx300-r43-sd-hx-apps1-2026.12.30.1827",
   "target": "NW-ZX300 / NW-ZX300A with Walkman One for ZX300 (package 01.10, internal 3.02)",
   "package_name": "AyaOS_NW-ZX300",
   "upstream": {
@@ -23,11 +23,15 @@
   "disclaimers": {
     "Install": {
       "*": "{product}\n\nSony NW-ZX300 / NW-ZX300A with Walkman One for ZX300 01.10. AyaOS is an unofficial add-on based on Nextman and Patchman v1.5.1, not made or supported by Sony or the Walkman One author; use it at your own risk. Music, profiles and preferences are kept. Keep USB connected until the Walkman has restarted, then play a song on wired headphones once before restarting it again. Read README.md.",
-      "zh-Hant": "AyaOS {version}（NW-ZX300）安裝\n\n適用於已安裝 Walkman One for ZX300 01.10 的 Sony NW-ZX300 / NW-ZX300A。AyaOS 是以 Nextman 與 Patchman v1.5.1 為基礎的非官方附加元件，並非由 Sony 或 Walkman One 作者製作或提供支援，使用風險請自行承擔。音樂、設定檔與偏好設定都會保留。請保持 USB 連線，直到 Walkman 重新啟動；之後請先用有線耳機播放一首歌，再重新啟動。請閱讀 README.md。"
+      "zh-Hant": "AyaOS {version}（NW-ZX300）安裝\n\n適用於已安裝 Walkman One for ZX300 01.10 的 Sony NW-ZX300 / NW-ZX300A。AyaOS 是以 Nextman 與 Patchman v1.5.1 為基礎的非官方附加元件，並非由 Sony 或 Walkman One 作者製作或提供支援，使用風險請自行承擔。音樂、設定檔與偏好設定都會保留。請保持 USB 連線，直到 Walkman 重新啟動；之後請先用有線耳機播放一首歌，再重新啟動。請閱讀 README.md。",
+      "zh-Hans": "AyaOS {version}（NW-ZX300）安装\n\n适用于已安装 Walkman One for ZX300 01.10 的 Sony NW-ZX300 / NW-ZX300A。AyaOS 是基于 Nextman 和 Patchman v1.5.1 的非官方扩展。Sony 和 Walkman One 作者均未参与制作或提供支持。使用风险由您承担。音乐、配置文件和偏好设置会保留。请保持 USB 连接，直到 Walkman 重新启动。随后请先用有线耳机播放一首歌，再重启一次。请阅读 README.md。",
+      "ja": "AyaOS {version}（NW-ZX300）インストール\n\nWalkman One for ZX300 01.10 が導入済みの Sony NW-ZX300 / NW-ZX300A が対象です。AyaOS は Nextman と Patchman v1.5.1 をベースにした非公式の拡張機能です。Sony および Walkman One の作者は制作やサポートに関与していません。ご自身の責任でご利用ください。音楽、プロファイル、設定は保持されます。Walkman が再起動するまで USB 接続を維持してください。その後、有線ヘッドホンで曲を一度再生し、もう一度再起動してください。README.md をお読みください。"
     },
     "Remove": {
       "*": "{product}\n\nSony NW-ZX300 / NW-ZX300A with Walkman One for ZX300 01.10. Removes AyaOS and keeps Walkman One. AyaOS is an unofficial add-on based on Nextman and Patchman v1.5.1, not made or supported by Sony or the Walkman One author; use it at your own risk. Music and PEQ profiles are kept. Keep USB connected until the Walkman has restarted. Read README.md.",
-      "zh-Hant": "AyaOS {version}（NW-ZX300）移除\n\n適用於已安裝 Walkman One for ZX300 01.10 的 Sony NW-ZX300 / NW-ZX300A。移除 AyaOS 並保留 Walkman One。AyaOS 是以 Nextman 與 Patchman v1.5.1 為基礎的非官方附加元件，並非由 Sony 或 Walkman One 作者製作或提供支援，使用風險請自行承擔。音樂與 PEQ 設定檔都會保留。請保持 USB 連線，直到 Walkman 重新啟動。請閱讀 README.md。"
+      "zh-Hant": "AyaOS {version}（NW-ZX300）移除\n\n適用於已安裝 Walkman One for ZX300 01.10 的 Sony NW-ZX300 / NW-ZX300A。移除 AyaOS 並保留 Walkman One。AyaOS 是以 Nextman 與 Patchman v1.5.1 為基礎的非官方附加元件，並非由 Sony 或 Walkman One 作者製作或提供支援，使用風險請自行承擔。音樂與 PEQ 設定檔都會保留。請保持 USB 連線，直到 Walkman 重新啟動。請閱讀 README.md。",
+      "zh-Hans": "AyaOS {version}（NW-ZX300）移除\n\n适用于已安装 Walkman One for ZX300 01.10 的 Sony NW-ZX300 / NW-ZX300A。移除 AyaOS 并保留 Walkman One。AyaOS 是基于 Nextman 和 Patchman v1.5.1 的非官方扩展。Sony 和 Walkman One 作者均未参与制作或提供支持。使用风险由您承担。音乐和 PEQ 配置文件会保留。请保持 USB 连接，直到 Walkman 重新启动。请阅读 README.md。",
+      "ja": "AyaOS {version}（NW-ZX300）アンインストール\n\nWalkman One for ZX300 01.10 が導入済みの Sony NW-ZX300 / NW-ZX300A が対象です。AyaOS を削除し、Walkman One を残します。AyaOS は Nextman と Patchman v1.5.1 をベースにした非公式の拡張機能です。Sony および Walkman One の作者は制作やサポートに関与していません。ご自身の責任でご利用ください。音楽と PEQ プロファイルは保持されます。Walkman が再起動するまで USB 接続を維持してください。README.md をお読みください。"
     }
   },
   "scripts": {

@@ -10,6 +10,18 @@ use std::sync::{
 use std::time::{Duration, Instant};
 
 const PAGE: &str = include_str!("verify.html");
+
+fn page(lang: &str) -> String {
+    PAGE.replacen("__LANG__", crate::ui_language(lang), 1)
+}
+
+#[test]
+fn page_uses_only_supported_languages() {
+    for lang in ["zh-CN", "zh-TW", "ja", "en"] {
+        assert!(page(lang).contains(&format!(r#"<html lang="{lang}">"#)));
+    }
+    assert!(page("fr").contains(r#"<html lang="en">"#));
+}
 const WAIT: Duration = Duration::from_millis(100);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -82,9 +94,9 @@ impl Drop for Portal {
 }
 
 impl Portal {
-    pub(super) fn start(until: Instant) -> Result<(Self, String), String> {
+    pub(super) fn start(until: Instant, lang: &'static str) -> Result<(Self, String), String> {
         let network = wifi().ok_or("請連接私人 Wi-Fi，再點重試驗證")?;
-        Self::listen(network, until, true).map_err(|_| "無法開啟驗證頁，請重試".to_owned())
+        Self::listen(network, until, true, lang).map_err(|_| "無法開啟驗證頁，請重試".to_owned())
     }
     pub(super) fn take(&self) -> Result<Option<String>, ()> {
         match self.answer.try_recv() {
@@ -102,9 +114,10 @@ impl Portal {
             },
             until,
             false,
+            "en",
         )
     }
-    fn listen(network: Network, until: Instant, check_wifi: bool) -> io::Result<(Self, String)> {
+    fn listen(network: Network, until: Instant, check_wifi: bool, lang: &'static str) -> io::Result<(Self, String)> {
         let mut bytes = [0u8; 24];
         std::fs::File::open("/dev/urandom")?.read_exact(&mut bytes)?;
         let path = format!(
@@ -152,7 +165,7 @@ impl Portal {
                             }
                             match req {
                                 Some(Request::Page) => {
-                                    reply(&mut socket, "200 OK", "text/html", PAGE)
+                                    reply(&mut socket, "200 OK", "text/html", &page(lang))
                                 }
                                 Some(Request::Answer(value)) => {
                                     if send.try_send(value).is_ok() {

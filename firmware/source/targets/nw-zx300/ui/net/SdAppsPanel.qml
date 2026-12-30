@@ -16,7 +16,11 @@ Rectangle {
     property var selected: null
     property var live: null
     property string mode: "list"
-    property string warning: ""
+    property string warning: ""  // English key, translated at display time
+    property string warningCode: ""
+    readonly property string warningText: warning ? t(warning, warningCode) : ""
+    function t(key, arg) { return Desk.t(key, arg) + (typeof viewstyle !== "undefined" && viewstyle ? viewstyle.empty_string : "") }
+    function appName(app) { return Desk.appName(app.id, app.name) + (typeof viewstyle !== "undefined" && viewstyle ? viewstyle.empty_string : "") }
     property string direct: ""
     property string hash: ""
     property bool pinned: false
@@ -111,7 +115,7 @@ Rectangle {
             mode = "confirm"
             if (r.trusted) confirm(false)
         } else if (operation === "open") launch(r)
-        else if (operation === "forget") { leaveApp(); warning = "下次開啟時會再次詢問" }
+        else if (operation === "forget") { leaveApp(); warning = "You’ll be asked again next time." }
     }
     function choose(i) {
         if (mode !== "list" || !apps[i]) return
@@ -133,7 +137,7 @@ Rectangle {
         if (msg) { warning = msg; return }
         pinned = adding
         if (mode !== "confirm") leaveApp()
-        warning = adding ? "已加入首頁，長按圖示可移動" : "已從首頁移除"
+        warning = adding ? "Added to Home. Hold the icon to move it." : "Removed from Home."
     }
     function confirm(remember) {
         if (mode !== "confirm" || !selected || !hash) return
@@ -165,19 +169,20 @@ Rectangle {
     function fail(code) {
         cancel()
         var desc = {
-            MISSING:"找不到這個 App，請確認記憶卡已插入。",
-            CARD:"無法讀取 microSD，請檢查 NextmanApps 資料夾。",
-            RECHECK:"確認已逾時，請重新選取。",
-            CHANGED:"App 已變更，請重新確認版本。",
-            DENIED:"記憶卡暫時無法執行程式。",
-            EXEC:"這個程式無法在本機執行。",
-            SAVE:"無法儲存信任設定，可選擇只開啟一次。",
-            QML:"無法載入介面，請檢查 Qt 版本及根元件。",
-            ABI:"需要 ARMv7 Linux 格式的程式。",
-            DYNAMIC:"請使用靜態連結版本。",
-            OFFLINE:"啟動服務沒有回應，請確認已重新啟動播放器。"
+            MISSING: "App not found. Check that the card is inserted.",
+            CARD: "Cannot read the card. Check the NextmanApps folder.",
+            RECHECK: "Confirmation expired. Select the app again.",
+            CHANGED: "App changed. Confirm the version again.",
+            DENIED: "Apps cannot run from this card right now.",
+            EXEC: "This app cannot run on this Walkman.",
+            SAVE: "Could not save trust settings. Try Open once.",
+            QML: "Cannot load the UI. Check the Qt version and root component.",
+            ABI: "An ARMv7 Linux app is required.",
+            DYNAMIC: "Use a statically linked build.",
+            OFFLINE: "Launcher not responding. Restart the Walkman and try again."
         }
-        warning = desc[code] || "檔案無法讀取，請檢查 App。 ("+code+")"
+        warningCode = String(code)
+        warning = desc[code] || "Cannot read the app files. (%1)"
         if (!selected && direct) {
             var pin = Desk.pinOf(direct)
             if (pin) selected = {id:direct, name:pin.label}
@@ -219,7 +224,8 @@ Rectangle {
         Text {
             x: 22; width: parent.width-170
             anchors.verticalCenter: parent.verticalCenter
-            text: panel.mode === "app" && panel.selected ? panel.selected.name : "SD 應用"
+            objectName: "sdTitle"
+            text: panel.mode === "app" && panel.selected ? panel.appName(panel.selected) : panel.t("SD Apps")
             textFormat: Text.PlainText; elide: Text.ElideRight; color: "white"; font.pixelSize: 29
         }
         Rectangle {
@@ -229,7 +235,7 @@ Rectangle {
             color: headerTap.pressed ? "#373737" : "transparent"
             Text {
                 anchors.centerIn: parent; color: panel.gold; font.pixelSize: 21
-                text: panel.mode === "list" ? "重新整理" : "返回清單"
+                text: panel.t(panel.mode === "list" ? "Refresh" : "Back to list")
             }
             MouseArea {
                 id: headerTap
@@ -243,7 +249,8 @@ Rectangle {
         visible: panel.mode === "list"
         Text {
             x: 20; y: 14; color: "#b8b8b8"; font.pixelSize: 20
-            text: "microSD    /    " + panel.apps.length + " 個應用"
+            objectName: "sdCount"
+            text: "microSD    /    " + panel.t(panel.apps.length === 1 ? "1 app" : "%1 apps", panel.apps.length)
         }
         GridView {
             id: library
@@ -266,7 +273,7 @@ Rectangle {
                 }
                 Text {
                     x: mask.x + 64; width: 156; height: 88
-                    text: modelData.name; textFormat: Text.PlainText; elide: Text.ElideRight
+                    text: panel.appName(modelData); textFormat: Text.PlainText; elide: Text.ElideRight
                     wrapMode: Text.Wrap; maximumLineCount: 2; verticalAlignment: Text.AlignVCenter
                     lineHeightMode: Text.FixedHeight; lineHeight: 33; font.pixelSize: 26; font.weight: Font.Light; color: "white"
                 }
@@ -281,7 +288,8 @@ Rectangle {
         Text {
             anchors.centerIn: parent
             visible: !panel.apps.length; font.pixelSize: 22; color: "#bababa"
-            text: "把 App 資料夾放入 microSD 的\nNextmanApps，再按「重新整理」。"
+            width: parent.width - 48; wrapMode: Text.Wrap
+            text: panel.t("Copy app folders to NextmanApps on the microSD card, then tap Refresh.")
             horizontalAlignment: Text.AlignHCenter
         }
         Text {
@@ -289,7 +297,8 @@ Rectangle {
             anchors { bottom: parent.bottom; left: parent.left; right: parent.right; bottomMargin: 15 }
             horizontalAlignment: Text.AlignHCenter; color: panel.warning ? panel.gold : "#bbbbbb"
             font.pixelSize: 19; wrapMode: Text.Wrap
-            text: panel.warning || (panel.skipped ? "略過 "+panel.skipped+" 個項目   ·   " : "")+"長按圖示管理首頁快捷方式"
+            text: panel.warningText || (panel.skipped ? panel.t("Skipped %1", panel.skipped) + "   ·   " : "")
+                + panel.t("Hold an icon to manage Home shortcuts.")
         }
     }
     Column {
@@ -299,7 +308,7 @@ Rectangle {
         Text {
             width: parent.width; font.pixelSize: 30; color: "#ffffff"; elide: Text.ElideRight
             textFormat: Text.PlainText
-            text: panel.selected ? panel.selected.name : panel.mode === "busy" ? "正在讀取記憶卡…" : "SD 應用"
+            text: panel.selected ? panel.appName(panel.selected) : panel.t(panel.mode === "busy" ? "Reading the card…" : "SD Apps")
         }
         Text {
             width: parent.width; font.pixelSize: 20; color: "#bcbcbc"; textFormat: Text.PlainText; elide: Text.ElideRight
@@ -308,8 +317,8 @@ Rectangle {
         }
         Text {
             width: parent.width; wrapMode: Text.Wrap; font.pixelSize: 22; color: "#ededed"
-            text: panel.mode === "confirm" ? "此程式能讀寫播放器的資料。請只開啟來源可信的 App。"
-                : panel.mode === "busy" && panel.selected ? "正在開啟…" : ""
+            text: panel.mode === "confirm" ? panel.t("This app can read and write data on your Walkman. Only open apps you trust.")
+                : panel.mode === "busy" && panel.selected ? panel.t("Opening…") : ""
             visible: !!text
         }
         Text {
@@ -319,7 +328,8 @@ Rectangle {
         }
         Text {
             width: parent.width; wrapMode: Text.Wrap; color: panel.gold; font.pixelSize: 20
-            text: panel.warning; visible: !!text
+            objectName: "sdWarning"
+            textFormat: Text.PlainText; text: panel.warningText; visible: !!text
         }
         Repeater {
             model: panel.mode === "confirm" ? ["remember","once","pin"] :
@@ -331,9 +341,9 @@ Rectangle {
                 color: tap.pressed ? "#454545" : "#252525"
                 Text {
                     anchors.centerIn: parent; font.pixelSize: 23; color: index===0 ? panel.gold : "#ffffff"
-                    text: modelData==="remember" ? "信任此版本並開啟" : modelData==="once" ? "只開啟這次" :
-                        modelData==="pin" ? (panel.pinned ? "移除首頁快捷方式" : "建立首頁快捷方式") :
-                        modelData==="start" ? "開啟應用" : modelData==="refresh" ? "重新整理" : "清除信任設定"
+                    text: panel.t(modelData==="remember" ? "Trust this version and open" : modelData==="once" ? "Open once" :
+                        modelData==="pin" ? (panel.pinned ? "Remove Home shortcut" : "Add Home shortcut") :
+                        modelData==="start" ? "Open app" : modelData==="refresh" ? "Refresh" : "Forget trust decision")
                 }
                 MouseArea {
                     id: tap

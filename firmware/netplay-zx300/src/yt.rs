@@ -72,7 +72,7 @@ pub struct Page {
 pub struct Client {
     agent: ureq::Agent,
     pub gl: String,
-    /// YouTube language for its own text (Sony's QML lang: en, ja or zh-TW)
+    /// YouTube language for its own text (Sony's QML lang: en, ja, zh-CN or zh-TW)
     pub hl: Mutex<String>,
     /// signed-in session (pairing page)
     pub session: Mutex<Option<auth::Session>>,
@@ -91,7 +91,7 @@ pub struct Client {
 
 /// bot check in any Walkman language (not the age check)
 pub fn is_bot_reason(reason: &str) -> bool {
-    reason.to_lowercase().contains("not a bot") || reason.contains("機器人") || reason.contains("ボット")
+    reason.to_lowercase().contains("not a bot") || reason.contains("機器人") || reason.contains("机器人") || reason.contains("ボット")
 }
 
 /// max time of one YouTube request, answer included
@@ -1690,6 +1690,7 @@ mod fixture_tests {
     fn bot_reason_in_each_language() {
         assert!(is_bot_reason("Sign in to confirm you’re not a bot"));
         assert!(is_bot_reason("登入帳戶以確認你不是機器人"));
+        assert!(is_bot_reason("请登录以确认您不是机器人"));
         assert!(is_bot_reason("ボットではないことを確認するため、ログインしてください"));
         assert!(!is_bot_reason("Sign in to confirm your age"));
         assert!(!is_bot_reason("登入以確認你的年齡"));

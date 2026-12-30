@@ -37,7 +37,7 @@
     "Network player (r34): shuffle and repeat use the images Sony's player screen draws (its simple-mode set: crossed arrows, a rectangular loop), and Up next is titled Up next (Sony's own title string is translated only in its own file).",
     "Network player (r35): shuffle and repeat in Now Playing are drawn as Patchman draws them on Sony's player screen (crossed arrows, a rectangular loop, 1 for one song; white when on); Sony's own images are an older style.",
     "DSEE Ultimate (r36): with DSEE HX on in Sony's sound settings, the music goes through the NW-ZX500's DSEE AI engine instead of the ZX300's DSEE HX. The engine and its model are Sony's ZX500 audio HAL (Effect*DPFDSX in audio.primary.icx1295.so) and DseeAi_ICX1295.bin, taken from the builder's own NW-ZX500 firmware by tools/zx500-dsee.py and never kept in the tree. libpm_dsee.so (native/dsee.cpp, native/dsxload.h) is installed as sony-peq/preload/SoundServiceFw.so, which Patchman's hagodaemon wrapper already preloads into Sony's sound service; it loads the HAL with its own loader (Android packed relocations, softfp math bridges) and takes over the nine Effect*DSX calls libSoundServiceFw.so makes through its PLT. Sony's ZX300 engine stays configured, and any unexpected format, rate or error sends the audio back to it. Its switch is Settings > Sound > DSEE Ultimate (ui/dsee/DseeRow.qml, a Sony checkbox row after Sound Settings), stored in /data/sony-peq/runtime/dsee-ultimate.txt (1 on, the default; 0 off) and read by the sound service when a track starts and every 0.75 s while it plays. While it is on, Sound Settings calls the DSEE HX row DSEE Ultimate with On/Off only, and the DSEE HX page (ui/dsee/DseePage.qml) is titled DSEE Ultimate, shows Sony's DSEE AI picture and has no type selection; while it is off both screens are Sony's. Measured on the ZX300: 30% of one core at 1.04 GHz, against 11.5% for DSEE HX.",
-    "Languages (r36): Patchman's own text follows Sony's language setting in English, Traditional Chinese and Japanese (other languages show English). ui/i18n/Tr.js finds the language from one string of Sony's own translation (qsTranslate of the DSEE HX screen's On) and tables give each English text in Traditional Chinese and Japanese, with Sony's own words where Sony has the term (演出者/アーティスト, 專輯/アルバム, 程式庫/ライブラリー, 均衡器/イコライザー). ui/i18n/PatchmanText.js covers v1.5.1's PEQ, Audio Path, Go to, sorting and cassette text, its menu items and Settings rows in Sony's screens (resources 0x60db93, 0x60eaae, 0x631b5e, 0x83c118, 0x647534, 0x65ba26, 0x649c14), and the port's search and Bluetooth receiver; Wi-Fi and the network player have their own tables; DSEE Ultimate uses the NW-ZX500's own name and description.",
+    "Languages (AyaOS): Sony's DseeHx and IMESetting translations select English, Simplified Chinese, Traditional Chinese or Japanese. Unsupported languages and missing strings fall back to English. ui/net/AyaDesk.js covers the SD launcher and Home shortcuts. ui/i18n/PatchmanText.js covers v1.5.1's PEQ, Audio Path, Go to, sorting and cassette text, its menu items and Settings rows in Sony's screens (resources 0x60db93, 0x60eaae, 0x631b5e, 0x83c118, 0x647534, 0x65ba26, 0x649c14), and the port's search and Bluetooth receiver; Wi-Fi and the network player have their own tables; DSEE Ultimate uses the NW-ZX500's own name and description.",
     "Fixes (r37), from r36 on the player: turning DSEE Ultimate off in Settings left Sound Settings and the DSEE HX page showing DSEE Ultimate, because Sony keeps those screens alive and they had read the switch once; they now read it again when shown and every second while visible. v1.5.1's Settings rows (Parametric EQ, Sorting Options, Cassette Screen) stayed in English, because Settings is made before Sony's translation is loaded; Patchman's text now follows Sony's \"+ viewstyle.empty_string\" signal, as Sony's own does. The DSEE Ultimate row's description ran past the screen edge: Sony's row descriptions do not wrap, so it now carries line breaks as Sony's own do (measured with the player's fonts).",
     "Screen off while the network player plays (r38): while Patchman's hook had Sony's player suspended so YouTube Music or DLNA could play through Sony's sound processing, Sony's app thought nothing was playing; 10 s after the screen timed out its auto-sleep sequence waited for the suspended player to close, which never came, and the app then ignored the power key (only USB woke the screen). The hook (native/apphook.cpp, libpm_apphook.so) now votes through Sony's PowerSave slot as Sony's own music source does: playing (no auto-sleep) while it holds the sound track, paused when it gives it back.",
     "Navigation bar (r39): Sony's navigation bar is Sony's own 72 px again (Patchman v1.5.1 made it 40 px; player resource 0x5ef44c). Sony's windows size their screens to the space above the mini player and the bar, so every screen follows. Sony's screens laid out for v1.5.1's 40 px are fitted: on the sound effects the mini player shows only its buttons (0x5ec469), and the USB DAC screen's hidden AVLS row takes no room (0x679458). The network player's page and its buttons over Sony's bar use the bar's height.",
@@ -437,8 +437,8 @@
       "source": "targets/nw-zx300/ui/cassette/CassettePreferences.qml"
     }
   },
-  "bundle_sha256": "7ad52b5b280dfa90eb8c1b71a9b9f3e21d3f4dd5abe62d93102b84dd0aa15807",
-  "bundle_size": 22026560,
+  "bundle_sha256": "d00066db6d7c603581a81f8c6ad3f1d6fedfcdef79ce82c5f13fa9a69f8062f0",
+  "bundle_size": 22043308,
   "new_members": [
     {
       "name": "list-search",
@@ -508,7 +508,7 @@
       "source": "targets/nw-zx300/ui/search/Keyboards.js",
       "mode": "644",
       "destination": "$ROOT/ui/search/Keyboards.js",
-      "sha256": "2b49cc9893a397e7230f0f77670734dec57988c640521f0c467a24ca54319f66"
+      "sha256": "0223c5596ab590d7cc1a6ea9ee8ad23bdcb2ad8a224cbf04c2025758020142bc"
     },
     {
       "name": "keyboards-popup",
@@ -656,7 +656,7 @@
       "source": "targets/nw-zx300/bin/netplayd",
       "mode": "755",
       "destination": "$PM/netplayd",
-      "sha256": "1dc7e383c65f234c42d911073f62771a5197354d83f9b8593cada234633f790a"
+      "sha256": "a1f1d81dc816019f22d0c043caca59c34a39ee34a616d0a95103bd6503379640"
     },
     {
       "name": "net-state",
@@ -677,7 +677,7 @@
       "source": "targets/nw-zx300/ui/net/LibraryTiles.qml",
       "mode": "644",
       "destination": "$ROOT/ui/net/LibraryTiles.qml",
-      "sha256": "ad3d68d1f011eb1afe9a841c712f85d8c9b7703904e7d1bfecfd66ee4fc9e293"
+      "sha256": "eaa17f64715b835a257073e1bf816ab26dddc6bf8ba0be3e89efe467b798418d"
     },
     {
       "name": "net-row",
@@ -838,35 +838,35 @@
       "source": "targets/nw-zx300/ui/i18n/Tr.js",
       "mode": "644",
       "destination": "$ROOT/ui/i18n/Tr.js",
-      "sha256": "078c744ed9c1ac19cd84eff79a2445f1d582e47230d92cf64b64bf0445e78c24"
+      "sha256": "92964dd123f9d4c6265aa364a1bed99d9874f3e6fd94ba1bca034b821baa8400"
     },
     {
       "name": "i18n-patchman",
       "source": "targets/nw-zx300/ui/i18n/PatchmanText.js",
       "mode": "644",
       "destination": "$ROOT/ui/i18n/PatchmanText.js",
-      "sha256": "88e4907dd91f5b3feb166d119aafc18104320fa99975c3fe269fe8d2fef8a978"
+      "sha256": "e4fbf5c4ce221d655306e6563f38c4a1a4c404859ace13147dead70ce56cd2ab"
     },
     {
       "name": "dsee-text",
       "source": "targets/nw-zx300/ui/dsee/DseeText.js",
       "mode": "644",
       "destination": "$ROOT/ui/dsee/DseeText.js",
-      "sha256": "723935ae2874abdc7af60df45654715efba22388268187e13209bfa68a0c5d22"
+      "sha256": "c771ce97fe05d0aa466e6fc2adb5eb4d4343ea33d0a8e6e324cbe03445178b33"
     },
     {
       "name": "wifi-text",
       "source": "targets/nw-zx300/ui/wifi/WifiText.js",
       "mode": "644",
       "destination": "$ROOT/ui/wifi/WifiText.js",
-      "sha256": "0d747dc21909f8e6cd20dfc5aa3e1a3987e8bd48cf6e9d69600a865dd6d2b3bf"
+      "sha256": "03edfd0d766dc4b3aa2fa251cd87a022a6dc606a595cade2207cb1a7821f14f2"
     },
     {
       "name": "net-text",
       "source": "targets/nw-zx300/ui/net/NetText.js",
       "mode": "644",
       "destination": "$ROOT/ui/net/NetText.js",
-      "sha256": "08e0036e7878ab0059ce75f76d70272eec1d0e3afeaa78224e6105cf8cb24065"
+      "sha256": "5b1e0f47c2f55bca3916c09f129b35a262436ac14ee65701b4e3c0ee89defa4f"
     },
     {
       "name": "net-swipe",
@@ -1021,7 +1021,7 @@
       "source": "targets/nw-zx300/ui/usbdac/UsbDacText.js",
       "mode": "644",
       "destination": "$ROOT/ui/usbdac/UsbDacText.js",
-      "sha256": "7817c1a0a1f4d4f21d74b4d2fb3cc2f97cbbaf1fffd38853df84059f641ab15f"
+      "sha256": "a246a7e41ad73f95b4b75c4f415f21bab7d52cf7ef3a5dfde2e55068e9cd4cd0"
     },
     {
       "name": "usbdac-direct",
@@ -1091,14 +1091,14 @@
       "source": "targets/nw-zx300/ui/info/InfoText.js",
       "mode": "644",
       "destination": "$ROOT/ui/info/InfoText.js",
-      "sha256": "dd15f53e9c6bca0875a494fa5d4a18e9295748a21999252196d2da6baf53dcfa"
+      "sha256": "d5fab94a2fce2cdbfadaa4b75e3988249cacbf583f83e50649e44021c765aaf2"
     },
     {
       "name": "info-version",
       "source": "targets/nw-zx300/ui/info/InfoVersion.js",
       "mode": "644",
       "destination": "$ROOT/ui/info/InfoVersion.js",
-      "sha256": "aae416f5dfe09a2b1d848c8ab38c990ed94efacb5b1a529649eeb61241500a9e"
+      "sha256": "f12b3a7b502e483676ec3b8f9fb3b94672bb4b7ffcf30daad63796c93da17e12"
     },
     {
       "name": "info-art",
@@ -1218,7 +1218,7 @@
       "source": "targets/nw-zx300/ui/nfc/NfcText.js",
       "mode": "644",
       "destination": "$ROOT/ui/nfc/NfcText.js",
-      "sha256": "fb78979078fd37f8c9bbb0cf05d6fa96e938cfaad4820f5f6b6fb677c5f52885"
+      "sha256": "f1f7adeb55aab3c7a4ec28b5879a16514677007d4c4444bf9754d161a2c2a9db"
     },
     {
       "name": "net-img-card",
@@ -1260,7 +1260,7 @@
       "source": "targets/nw-zx300/ui/nfc/NfcTypes.js",
       "mode": "644",
       "destination": "$ROOT/ui/nfc/NfcTypes.js",
-      "sha256": "6e86f7249a803402bedcc09d123d8f3e952b1dbb1e96ed0aedb787c658e31c49"
+      "sha256": "3c2619a6a147f7b9ce984b92d12c892d595e0994da4a0c011f1a91c0d03d255b"
     },
     {
       "name": "nfc-img-felica",
@@ -1309,7 +1309,7 @@
       "source": "targets/nw-zx300/ui/cassette/CassetteText.js",
       "mode": "644",
       "destination": "$ROOT/ui/cassette/CassetteText.js",
-      "sha256": "4856732ceff7d3b12cbcad1449159178b03034f1b1ff2ebfadab8271e67fa375"
+      "sha256": "d944b9ee56cb0fe57f8fd53049551ab66cc5d9f374a57c0c3607c533c986105d"
     },
     {
       "name": "cassette-row",
@@ -1505,7 +1505,7 @@
       "source": "targets/nw-zx300/ui/net/SdAppsPanel.qml",
       "mode": "644",
       "destination": "$ROOT/ui/net/SdAppsPanel.qml",
-      "sha256": "caa2870087842a48eff25a07bb6ad2c3e59e37582d630bc6827147c1af7bb26e"
+      "sha256": "a7149490b76299877ab8ce2486e83708328593cf94fdec0f2032446a620cdc02"
     },
     {
       "name": "net-img-sdapps-normal",
@@ -1540,14 +1540,14 @@
       "source": "targets/nw-zx300/ui/net/AyaDesk.js",
       "mode": "644",
       "destination": "$ROOT/ui/net/AyaDesk.js",
-      "sha256": "821f501425d7899db2d83c495cf160e81a8ece191ff8e24615585bc5a19e0df3"
+      "sha256": "928b8a9dd910f649e7a3560654ff84cc312d70ba3e49239b50066a4a732f17b5"
     },
     {
       "name": "aya-native",
       "source": "targets/nw-zx300/ui/net/AyaNative.qml",
       "mode": "644",
       "destination": "$ROOT/ui/net/AyaNative.qml",
-      "sha256": "686b03a03d11c91747580c15a4ca301147c4412731cf29789c2b882b70a4e776"
+      "sha256": "f5acb6e6499c5f7e064fc1aac76a15633361a4af345d9da07aa03148a6b486b6"
     }
   ]
 }

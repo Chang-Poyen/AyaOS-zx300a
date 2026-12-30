@@ -3,7 +3,7 @@
 // Device Information header and credits text (Tr.js)
 
 var T = {
-    "Credits": ["致謝", "クレジット"]
+    "Credits": ["致謝", "クレジット", "致谢"]
 }
 
 function t(s) { return Tr.pick.apply(null, [T].concat(Array.prototype.slice.call(arguments))) }

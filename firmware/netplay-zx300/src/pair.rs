@@ -113,7 +113,7 @@ pub fn start(yt: Arc<yt::Client>, signed_in: Arc<dyn Fn() + Send + Sync>) -> Res
 
 /// the page in the Walkman's language
 pub fn page(lang: &str, refresh: bool) -> String {
-    let lang = match lang { "ja" | "zh-TW" => lang, _ => "en" };
+    let lang = crate::ui_language(lang);
     PAGE.replacen("__LANG__", lang, 1).replacen("__MODE__", if refresh { "refresh" } else { "signin" }, 1)
 }
 
@@ -304,6 +304,7 @@ mod tests {
 
     #[test]
     fn page_in_the_walkmans_language() {
+        assert!(page("zh-CN", true).contains(r#"<html lang="zh-CN" data-mode="refresh">"#));
         let p = page("zh-TW", false);
         assert!(p.contains(r#"<html lang="zh-TW" data-mode="signin">"#));
         assert!(!p.contains("__LANG__") && !p.contains("__MODE__"));
@@ -330,14 +331,16 @@ mod tests {
         }).collect()
     }
 
-    /// every translated text has its Chinese and Japanese
+    /// All three translation tables cover the same English messages.
     #[test]
     fn page_translations_complete() {
+        let cn_at = PAGE.find("\"zh-CN\": {").unwrap();
         let (zh_at, ja_at) = (PAGE.find("\"zh-TW\": {").unwrap(), PAGE.find("\"ja\": {").unwrap());
         let end = ja_at + PAGE[ja_at..].find("\n  }\n};").unwrap();
         let (zh, ja) = (table(zh_at, ja_at), table(ja_at, end));
         assert!(zh.len() > 40, "{}", zh.len());
         assert_eq!(zh, ja);
+        assert_eq!(table(cn_at, zh_at), zh);
         let mut used = after("data-t=\"", '"');
         used.extend(after("t(\"", '"'));
         used.extend(after(", \"", '"').into_iter().filter(|k| zh.contains(k)));   // ANSWERS

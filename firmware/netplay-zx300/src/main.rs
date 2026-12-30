@@ -28,6 +28,17 @@ pub const NAME: &str = "Walkman NW-ZX300";
 
 use std::io::Write;
 
+// Only these values may reach a local HTML page, saved settings or a
+// service's language parameter. The Walkman UI is the source of truth.
+fn ui_language(code: &str) -> &'static str {
+    match code {
+        "zh-CN" => "zh-CN",
+        "zh-TW" => "zh-TW",
+        "ja" => "ja",
+        _ => "en",
+    }
+}
+
 /// run the daemon in a child and restart it when killed
 fn supervise() {
     let exe = std::env::current_exe().unwrap_or_else(|_| "/system/vendor/patchman/netplayd".into());

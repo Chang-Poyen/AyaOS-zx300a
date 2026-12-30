@@ -304,6 +304,7 @@ struct Pending {
     cookies: Credentials,
 }
 pub struct Client<T: Transport> {
+    pub(super) language: &'static str,
     http: T,
     session: Credentials,
     path: PathBuf,
@@ -313,6 +314,7 @@ impl<T: Transport> Client<T> {
     pub fn new(http: T, path: PathBuf) -> Self {
         Self {
             http,
+            language: "en",
             session: read_session(&path),
             path,
             login: None,
@@ -400,7 +402,7 @@ impl<T: Transport> Client<T> {
             return Ok(json!({"loginState":800}));
         }
         pending.portal = None;
-        let (portal, url) = super::verification::Portal::start(pending.since + LOGIN_LIMIT)?;
+        let (portal, url) = super::verification::Portal::start(pending.since + LOGIN_LIMIT, self.language)?;
         let mut qr = Self::qr_body(&url, 8821)?;
         qr["remaining"] = json!(LOGIN_LIMIT
             .saturating_sub(pending.since.elapsed())
@@ -609,7 +611,7 @@ impl<T: Transport> Client<T> {
                 let list = v["playlist"].as_array().ok_or(INVALID)?;
                 let items=list.iter().take(WINDOW).filter_map(|p|{
                     Some(json!({"id":id(&p["id"]).ok()?,"name":field(&p["name"]),
-                         "artist":format!("{} 首",p["trackCount"].as_u64().unwrap_or(0)), "playlist":true,"cover":p["coverImgUrl"]}))
+                         "artist":super::strings::song_count(self.language, p["trackCount"].as_u64().unwrap_or(0)), "playlist":true,"cover":p["coverImgUrl"]}))
                 }).collect();
                 Ok(page(
                     items,
@@ -632,6 +634,7 @@ impl<T: Transport> Client<T> {
 
 pub(super) fn album_details(ids: &[String]) -> Result<Value> {
     let mut anonymous = Client {
+        language: "en",
         http: Https::new(),
         session: Credentials::new(),
         path: PathBuf::new(),
@@ -993,6 +996,7 @@ mod tests {
     #[ignore = "explicit online smoke test, public metadata only"]
     fn live_anonymous_catalog() {
         let mut c = Client {
+            language: "en",
             http: Https::new(),
             session: Credentials::new(),
             path: PathBuf::new(),

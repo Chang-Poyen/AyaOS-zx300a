@@ -671,7 +671,7 @@ Item {
             writeFile(dir + "-list.txt", "Zhuyin\nChineseCangjie\n.\n")
             n.read()
             tryCompare(n, "names", "注音、990004")                    // Sony's names come from its translation
-            Tr.force("en")                                           // (Simplified Chinese: Tr's English)
+            Tr.force("zh_CN")
             n.read()
             wait(50)
             compare(n.names, "注音、990004")                          // Chinese in Sony's Chinese languages

@@ -4,6 +4,7 @@ import "net"
 import "topbar"
 import "i18n/Tr.js" as Tr
 import "net/NetText.js" as NetText
+import "net/AyaDesk.js" as Desk
 import "net/Swipe.js" as Swipe
 import "net/Spectrum.js" as Sp
 
@@ -93,6 +94,7 @@ Item {
     Component { id: musicComponent; MusicPanel { width: 480; height: 674 } }
     Component { id: receiverComponent; ReceiverPanel { width: 480; height: 674 } }
     Component { id: tilesComponent; LibraryTiles { imageDir: Qt.resolvedUrl("net/images/") } }
+    Component { id: sdComponent; SdAppsPanel { width: 480; height: 674 } }
     Component { id: homeComponent; NetHome { } }
     Component { id: clusterComponent; RightCluster { } }
     // ================================================================================================= //
@@ -391,7 +393,7 @@ Item {
             compare(t.get(7).icon_name, "Card emulator")
             t.touch(7)
             compare(fakeGrid.opened, "nfc")
-            compare(t.get(8).icon_name, "SD 應用")
+            compare(t.get(8).icon_name, "SD Apps")
             compare(t.get(8).file_name, t.imageDir + "net_sdapps_normal.png")
             compare(t.get(8).selected_file_name, t.imageDir + "net_sdapps_pressed.png")
             t.touch(8)
@@ -607,6 +609,47 @@ Item {
             for (var i = 0; i < leftovers.length; i++) leftovers[i].destroy()
             leftovers = []
             Tr.force("")
+        }
+
+        function test_aya_sd_languages() {
+            var panel = sdComponent.createObject(root)
+            var tiles = tilesComponent.createObject(root)
+            leftovers.push(panel, tiles)
+            var pin = { aya: true, key: "aya:calc", label: "計算機" }
+            var title = findChild(panel, "sdTitle")
+            compare(title.text, "SD Apps")
+            compare(tiles.labelOf(pin), "Calculator")
+            compare(Desk.appName("calc", "Custom"), "Custom")
+            compare(Desk.appName("other", "計算機"), "計算機")
+            compare(Desk.appName("slot-01", "Orbit"), "Orbit")
+            compare(Desk.t("1 app"), "1 app")
+            panel.fail("CARD")
+            var warning = findChild(panel, "sdWarning")
+            compare(warning.text, "Cannot read the card. Check the NextmanApps folder.")
+            // Sony notifies even for a string whose contents stay empty.
+            Tr.force("zh_CN")
+            root.viewstyle.empty_stringChanged()
+            compare(title.text, "SD 应用")
+            compare(tiles.labelOf(tiles.fixed[3]), title.text)
+            compare(tiles.labelOf(pin), "计算器")
+            compare(Desk.appName("slot-01", "網易雲音樂"), "网易云音乐")
+            compare(warning.text, "无法读取 microSD 卡，请检查 NextmanApps 文件夹。")
+            compare(findChild(panel, "sdCount").text, "microSD    /    0 个应用")
+            panel.fail("BAD_FILE")
+            compare(warning.text, "无法读取应用文件。（BAD_FILE）")
+            Tr.force("ja")
+            root.viewstyle.empty_stringChanged()
+            compare(title.text, "SD アプリ")
+            compare(tiles.labelOf(pin), "電卓")
+            compare(warning.text, "アプリのファイルを読めません。（BAD_FILE）")
+            Tr.force("zh_TW")
+            root.viewstyle.empty_stringChanged()
+            compare(title.text, "SD 應用")
+            compare(tiles.labelOf(pin), "計算機")
+            Tr.force("fr")
+            root.viewstyle.empty_stringChanged()
+            compare(title.text, "SD Apps")
+            compare(pin.label, "計算機")
         }
 
         // Languages: own text, netplayd text (tm), YouTube text as is

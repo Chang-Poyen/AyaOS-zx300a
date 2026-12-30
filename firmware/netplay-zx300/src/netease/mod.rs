@@ -3,6 +3,8 @@
 mod api;
 pub(crate) mod art;
 mod quality;
+mod strings;
+pub(super) use strings::message;
 mod verification;
 use crate::player::{Cmd, QItem};
 pub use api::resolve;
@@ -69,15 +71,22 @@ fn handle<T: api::Transport>(client: &mut api::Client<T>, q: &Value) -> Value {
     let result = client.action(command, arg);
     let mut out = match result {
         Ok(v) => v,
-        Err(e) => json!({"message":e}),
+        Err(e) => json!({"message":message(client.language, &e)}),
     };
+    if let Some(rows) = out.get_mut("rows").and_then(Value::as_array_mut) {
+        for row in rows {
+            if let Some(tag) = row.get("tag").and_then(Value::as_str).filter(|s| !s.is_empty()) {
+                row["tag"] = json!(message(client.language, tag));
+            }
+        }
+    }
     out["savedAccount"] = json!(client.signed_in());
     out["request"] = q["request"].clone();
     out["kind"] = json!(command);
     out
 }
 
-pub fn submit(body: &str, ui: &Path, tx: &Sender<Cmd>, held: bool) {
+pub fn submit(body: &str, ui: &Path, tx: &Sender<Cmd>, held: bool, lang: &'static str) {
     if body.len() > MAX_COMMAND {
         return;
     }
@@ -94,10 +103,10 @@ pub fn submit(body: &str, ui: &Path, tx: &Sender<Cmd>, held: bool) {
         return;
     };
     let path = ui.join(format!("netease-{slot}.json"));
-    let error = |message: &str| {
+    let error = |key: &str| {
         let _ = api::private_write(
             &path,
-            json!({"request":req,"message":message})
+            json!({"request":req,"message":message(lang, key)})
                 .to_string()
                 .as_bytes(),
         );
@@ -123,9 +132,11 @@ pub fn submit(body: &str, ui: &Path, tx: &Sender<Cmd>, held: bool) {
         let _ = api::private_write(&path, reply.to_string().as_bytes());
         return;
     }
-    static WORKER: OnceLock<Option<SyncSender<Value>>> = OnceLock::new();
+    // Capture the language with each request, including changes after login.
+    type Request = (&'static str, Value);
+    static WORKER: OnceLock<Option<SyncSender<Request>>> = OnceLock::new();
     let worker = WORKER.get_or_init(|| {
-        let (send, rx) = mpsc::sync_channel::<Value>(2);
+        let (send, rx) = mpsc::sync_channel::<Request>(2);
         let dir = ui.to_owned();
         std::thread::Builder::new()
             .name("netease".into())
@@ -133,7 +144,8 @@ pub fn submit(body: &str, ui: &Path, tx: &Sender<Cmd>, held: bool) {
             .spawn(move || {
                 let mut client = api::client();
                 let art = art::Loader::new(&dir);
-                while let Ok(input) = rx.recv() {
+                while let Ok((language, input)) = rx.recv() {
+                    client.language = language;
                     let mut reply = handle(&mut client, &input);
                     if let Some(slot) = input["slot"].as_u64() {
                         art.page(&mut reply, slot);
@@ -155,7 +167,7 @@ pub fn submit(body: &str, ui: &Path, tx: &Sender<Cmd>, held: bool) {
     });
     if !worker
         .as_ref()
-        .is_some_and(|send| send.try_send(q.clone()).is_ok())
+        .is_some_and(|send| send.try_send((lang, q.clone())).is_ok())
     {
         error("網易雲忙碌中，請稍後再試")
     }
@@ -219,14 +231,14 @@ mod tests {
         let play =
             json!({"request":"101-1","slot":1,"command":"play","queue":[{"id":"41"}],"index":0})
                 .to_string();
-        submit(&play, &tmp, &tx, true);
+        submit(&play, &tmp, &tx, true, "zh-CN");
         assert!(rx.try_recv().is_err());
         let read = || {
             serde_json::from_slice::<Value>(&std::fs::read(tmp.join("netease-1.json")).unwrap())
                 .unwrap()
         };
-        assert!(read()["message"].is_string());
-        submit(&play, &tmp, &tx, false);
+        assert_eq!(read()["message"], "请先退出 USB DAC 或蓝牙接收模式");
+        submit(&play, &tmp, &tx, false, "en");
         assert!(matches!(rx.try_recv(), Ok(Cmd::Play { .. })));
         assert_eq!(read()["queued"], true);
         std::fs::remove_file(tmp.join("netease-1.json")).unwrap();

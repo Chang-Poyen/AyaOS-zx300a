@@ -5,7 +5,7 @@ var types = [
     { key: "felica", label: "FeliCa card", logo: "images/type_felica.png" }
 ]
 var extraPage = ""   // local build's own page, over the card emulator's (NfcPanel.qml)
-var T = {}      // types' own text: English -> [Traditional Chinese, Japanese]
+var T = {}      // types' own text: English -> [Traditional Chinese, Japanese, Simplified Chinese]
 
 function find(key) {
     for (var i = 0; i < types.length; i++)

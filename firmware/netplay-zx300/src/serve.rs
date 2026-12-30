@@ -666,7 +666,7 @@ impl Daemon {
         match a(0) {
             "netease" => {
                 let held = self.sh.state.lock().unwrap().held();
-                crate::netease::submit(a(1), Path::new(ui_dir()), &self.tx, held);
+                crate::netease::submit(a(1), Path::new(ui_dir()), &self.tx, held, crate::ui_language(&self.yt.hl()));
             }
             "page" => {
                 let id = a(1).chars().filter(|c| c.is_ascii_alphanumeric()).take(16).collect::<String>();
@@ -1005,7 +1005,7 @@ impl Daemon {
             }
             // Sony's language for YouTube's own text (QML sends it when it differs)
             "lang" => {
-                let l = match a(1) { "ja" => "ja", "zh-TW" => "zh-TW", _ => "en" };
+                let l = crate::ui_language(a(1));
                 *self.yt.hl.lock().unwrap() = l.to_string();
                 let mut c = conf_read();
                 c.insert("lang".into(), l.into());
@@ -1169,6 +1169,9 @@ impl Daemon {
         let cur = self.sh.queue.lock().unwrap().get(st.idx).map(|q| q.v.clone()).unwrap_or_default();
         if st.src == "netease" {
             v["neteaseId"] = json!(cur.strip_prefix("ncm:").unwrap_or(""));
+            if !st.msg.is_empty() {
+                v["msg"] = json!(crate::netease::message(&self.yt.hl(), &st.msg));
+            }
         }
         v["favNow"] = json!(st.src == "yt" && !cur.is_empty() && self.lib.is_favorite(&format!("v:{cur}")));
         // Lyrics page, looked up once it plays (not while loading, stream first)
@@ -1410,8 +1413,8 @@ pub fn run() {
     let shown = conf.get("display").cloned().unwrap_or_else(|| if conf.get("meter").map(String::as_str) == Some("on") { "meter".into() } else { "cover".into() });
     crate::output::METER.store(crate::spectrum::set_display(&shown) == "meter", Ordering::SeqCst);
     // YouTube language as the QML last set it
-    if let Some(l) = conf.get("lang").filter(|l| matches!(l.as_str(), "ja" | "zh-TW" | "en")) {
-        *d.yt.hl.lock().unwrap() = l.clone();
+    if let Some(l) = conf.get("lang") {
+        *d.yt.hl.lock().unwrap() = crate::ui_language(l).to_owned();
     }
     // Shuffle and repeat as left
     if conf.get("shuffle").map(String::as_str) == Some("on") {

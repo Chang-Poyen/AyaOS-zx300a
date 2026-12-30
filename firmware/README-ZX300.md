@@ -721,14 +721,16 @@ ZX300's app never turns it on.
 
 ## Languages (r36)
 
-Patchman's own text follows Settings ▸ Language: English, Traditional Chinese (Sony's 繁體中文)
-and Japanese. In every other language it is English. It uses Sony's own words where Sony has
+AyaOS extends the original r36 translations to Simplified Chinese, Traditional Chinese,
+English and Japanese. Select a language in Sony's Settings ▸ Language. Unrecognized
+languages and missing AyaOS translations use English. The SD launcher and shortcuts
+follow this selection. Individual SD apps supply their own translations. It uses Sony's own words where Sony has
 them (演出者/アーティスト, 專輯/アルバム, 程式庫/ライブラリー).
 
 This covers Patchman v1.5.1's Parametric EQ, Audio Path, Go to, Sorting Options and cassette
 settings, including its rows in Settings and its menu items, as well as search, the Bluetooth
-receiver panel, Wi-Fi and the network player. DSEE Ultimate uses the ZX500's own name and
-description. Technical details on the Go to screen, YouTube's own messages and titles, and
+receiver panel, Wi-Fi and the network player. This AyaOS build retains DSEE HX.
+Technical details on the Go to screen, YouTube's own messages and titles, and
 profile file names stay as they are.
 
 ## USB DAC: low latency (r40)
