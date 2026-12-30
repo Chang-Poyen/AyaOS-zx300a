@@ -3,6 +3,7 @@ use base64::{engine::general_purpose::STANDARD, Engine};
 use ring::digest::{Context, SHA256};
 use serde::{Deserialize, Serialize};
 use std::{
+    collections::BTreeMap,
     fs::{self, File, OpenOptions},
     io::{self, Read, Seek, Write},
     os::unix::fs::OpenOptionsExt,
@@ -78,6 +79,8 @@ pub fn atomic(p: &Path, body: &[u8]) -> io::Result<()> {
 #[derive(Clone, Deserialize)]
 struct Manifest {
     name: String,
+    #[serde(default)]
+    names: BTreeMap<String, String>,
     version: String,
     #[serde(default)]
     runtime: String,
@@ -88,6 +91,9 @@ struct Manifest {
 pub struct Item {
     pub id: String,
     pub name: String,
+    // Preserve the serialized bytes (and trust fingerprints) of legacy apps.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub names: BTreeMap<String, String>,
     pub version: String,
     pub runtime: String,
     pub engine: String,
@@ -165,6 +171,14 @@ pub fn lookup(root: &Path, id: &str) -> Result<Item> {
     if !simple(&m.name, 24) || !simple(&m.version, 16) {
         return Err("MANIFEST");
     }
+    if !m.names.is_empty()
+        && (!m.names.contains_key("en")
+            || m.names.iter().any(|(key, value)| {
+                !matches!(key.as_str(), "en" | "zh-CN" | "zh-TW" | "ja") || !simple(value, 24)
+            }))
+    {
+        return Err("MANIFEST");
+    }
     let native = m.runtime == "native";
     if m.engine.is_empty() {
         m.engine = if native { "ARMv7" } else { "QML" }.into()
@@ -177,6 +191,7 @@ pub fn lookup(root: &Path, id: &str) -> Result<Item> {
     Ok(Item {
         id: id.to_string(),
         name: m.name,
+        names: m.names,
         version: m.version,
         runtime: m.runtime,
         engine: m.engine,

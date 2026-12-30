@@ -1,1 +1,12 @@
-{"name":"計算機","version":"1.0","runtime":"native","engine":"C++"}
+{
+  "name": "計算機",
+  "version": "1.1",
+  "runtime": "native",
+  "engine": "C++",
+  "names": {
+    "en": "Calculator",
+    "zh-CN": "计算器",
+    "zh-TW": "計算機",
+    "ja": "電卓"
+  }
+}

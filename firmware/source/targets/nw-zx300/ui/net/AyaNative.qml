@@ -14,6 +14,7 @@ Rectangle {
     property int counter: -1
     property int received: -1
     property int beat: 0
+    property var labels: []
     property bool active: false
     property bool finished: false
     property var request: null
@@ -60,9 +61,25 @@ Rectangle {
     function pulse() {
         if (!writeFile("pulse", token + " " + (++beat))) fail("OFFLINE")
     }
+    // Optional plain UTF-8 captions live in the same atomic reply as FRAME.
+    // Parse only a new frame, never the 100 ms re-reads, and never interpret markup.
+    function captions(body) {
+        var out = []
+        if (!body || body.length > 4096) return out
+        var lines = body.split("\n")
+        for (var i = 0; i < Math.min(lines.length, 16); ++i) {
+            var m = /^L (\d{1,3}) (\d{1,3}) (\d{1,3}) (\d{1,3}) (\d{1,2}) ([0-9a-fA-F]{6}) ([^\x00-\x1f\x7f]{1,192})$/.exec(lines[i])
+            if (!m) continue
+            var x = Number(m[1]), y = Number(m[2]), w = Number(m[3]), h = Number(m[4]), px = Number(m[5])
+            if (w < 1 || h < 1 || x+w > 480 || y+h > 598 || px < 10 || px > 64) continue
+            out.push({x:x, y:y, w:w, h:h, px:px, ink:"#"+m[6], value:m[7]})
+        }
+        return out
+    }
     function accept(body) {
         if (finished) return
-        var fields = body.trim().split(/\s+/)
+        var end = body.indexOf("\n")
+        var fields = (end < 0 ? body : body.slice(0, end)).trim().split(/\s+/)
         if (Number(fields[1]) !== token) return
         if (fields[0] === "EXIT" && fields[2] === "0") {
             active = false
@@ -73,6 +90,7 @@ Rectangle {
         } else if (fields[0] === "FRAME" && fields.length === 4 &&
                    Number(fields[2]) === seq && received < seq) {
             received = seq
+            labels = end < 0 ? [] : captions(body.slice(end + 1))
             frame.source = room + "frame.bmp?v=" + token + "-" + seq
             if (finished) return
             counter = Number(fields[3])
@@ -117,6 +135,26 @@ Rectangle {
         cache: false
         visible: !bridge.failure && status === Image.Ready
         onStatusChanged: if (status === Image.Error) bridge.fail("FRAME")
+        Repeater {
+            model: bridge.labels
+            delegate: Text {
+                objectName: "ayaLabel_" + index
+                x: modelData.x * frame.width / 480
+                y: modelData.y * frame.height / 598
+                width: modelData.w * frame.width / 480
+                height: modelData.h * frame.height / 598
+                font.pixelSize: Math.max(1, Math.round(modelData.px * frame.height / 598))
+                fontSizeMode: Text.Fit
+                minimumPixelSize: 10
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                elide: Text.ElideRight
+                clip: true
+                color: modelData.ink
+                textFormat: Text.PlainText
+                text: modelData.value
+            }
+        }
         MouseArea {
             anchors.fill: parent
             enabled: bridge.ready

@@ -2,6 +2,8 @@
 
 C++ 與 Rust 是寫程式的語言，SDL2 在這裡負責軟體繪圖。三種範例都走相同的 `native` 入口。啟動器把點按座標交給 App，App 更新一張 BMP，Sony 介面負責顯示和返回。
 
+啟動器 1.1 可透過 `aya::language()` 與 `aya::tr` 讀取系統語言、選取翻譯。若要顯示中文和日文，可使用播放器字型。詳見[四語與文字繪製](languages.md)。
+
 ## 先跑原始範例
 
 從 SDK 的根目錄執行。打包工具使用 Python 3，測試環境為 3.11。SDK 附有原始碼、標頭和 ARM SDL2 靜態庫，編譯器需另備。只需準備你要使用的語言。
@@ -65,7 +67,7 @@ python3 tools/build-app.py cpp examples/flip out/NextmanApps
 
 參考 `examples/tempo/main.cpp`。它先定義 `WITH_SDL`，再引入 `../draw.hpp`。`SDL_CreateRGBSurface` 建立 480 × 598 軟體表面，`SDL_FillRect` 畫圖，`SDL_SaveBMP` 寫入 SDK 指定的路徑。把原本按滑鼠時做的事搬到 `tap(x, y)`，把重畫搬到 `draw(path)`。離開 `aya::run` 後釋放表面。
 
-直接移植使用 `SDL_CreateWindow`、顯示卡交換緩衝區或獨佔輸入裝置的主迴圈，啟動器收不到畫面。1.0 沒有提供持續動畫、拖曳、多點觸控、實體鍵轉送或 SDL 音訊介面。每次點按更新一次的工具最適合先移植。
+直接移植使用 `SDL_CreateWindow`、顯示卡交換緩衝區或獨佔輸入裝置的主迴圈，啟動器收不到畫面。目前沒有提供持續動畫、拖曳、多點觸控、實體鍵轉送或 SDL 音訊介面。每次點按更新一次的工具最適合先移植。
 
 ## Rust，讓閉包保存狀態
 
@@ -117,10 +119,10 @@ python3 tools/check-frame.py host/tempo
 
 ## App 封裝規格
 
-| 項目 | 啟動器 1.0 的約定 |
+| 項目 | 啟動器的約定 |
 | --- | --- |
 | 目錄 | `NextmanApps/<id>/`。id 需符合 `^[a-z][a-z0-9_-]{0,47}$`，保留 `slot-` 開頭。使用實體檔案和目錄，避免符號連結 |
-| 描述檔 | `app.json`，UTF-8，最多 4096 位元組。`name`、`version`、`runtime` 必填，`engine` 選填 |
+| 描述檔 | `app.json`，UTF-8，最多 4096 位元組。`name`、`version`、`runtime` 必填，`engine` 選填。1.1 起可選填 [`names`](languages.md) |
 | 欄位長度 | 名稱 24、版本 16、引擎 18 個 UTF-16 單位。使用非空字串，避免控制字元及角括號。版本例如 `"1.0"`，要有引號 |
 | QML | `runtime` 為 `qml`，入口 `main.qml`，最多 65,536 個 UTF-16 單位，檔案同時不得超過 196,608 位元組 |
 | 原生 | `runtime` 為 `native`，入口固定為 `app`。`cpp`、`sdl2` 和 `rust` 是工具參數 |
@@ -138,14 +140,14 @@ python3 tools/check-frame.py host/tempo
 
 ## 自行接入畫面協定
 
-使用 SDK 時，下面的檔案交換由 `aya::run` 處理。想換語言或追查卡住的畫面時再讀這一節。
+使用 SDK 時，下面的檔案交換由 `aya::run` 處理。自行移植其他程式語言或追查畫面卡住的原因時可參考本節。
 
-啟動器以播放器帳號執行卡上的 `app --session S`。`S` 是當次識別碼。程式工作目錄為 `/tmp/aya-apps/run`，環境變數 `AYA_APP_DIR` 指向卡上的 App 資料夾，`AYA_APP_ID` 是識別碼。請勿把工作目錄當成長期存檔位置。
+啟動器以播放器帳號執行卡上的 `app --session S`。`S` 是當次識別碼。程式工作目錄為 `/tmp/aya-apps/run`，環境變數 `AYA_APP_DIR` 指向卡上的 App 資料夾，`AYA_APP_ID` 是識別碼。1.1 起，`AYA_LANG` 是啟動時的語言。`AYA_LABELS=1` 表示面板可顯示文字。請勿把工作目錄當成長期存檔位置。
 
 | 方向 | 檔案 | 內容與次序 |
 | --- | --- | --- |
 | App → 面板 | `frame.bmp`、`info` | 首張畫面序號 N 為 0。先寫完未壓縮的 480 × 598 BMP 並更名為 frame.bmp，再以相同方式更新 info |
-| App → 面板 | `info` | 單行 `FRAME S N N`。第 4 欄為數值計數，SDK 直接沿用序號 |
+| App → 面板 | `info` | 首行 `FRAME S N N`。第 4 欄為數值計數，SDK 直接沿用序號。1.1 面板可接收[選用的文字行](languages.md) |
 | 面板 → App | `command` | 單行 `TAP S N X Y`。左上為 (0, 0)，首個點按序號為 1。只處理本次 session 的下一個序號 |
 | 面板 → App | `command` | 單行 `STOP S`。立即釋放資源，正常結束並回傳 0 |
 

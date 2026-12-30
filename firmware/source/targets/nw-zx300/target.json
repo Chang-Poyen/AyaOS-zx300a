@@ -2,7 +2,7 @@
   "name": "AyaOS",
   "version": "1.5.1-stable",
   "port": "nw-zx300",
-  "build": "ayaos-nw-zx300-r43-sd-hx-apps1-2026.12.30.1827",
+  "build": "ayaos-nw-zx300-r43-sd-hx-apps1-2026.12.30.1832",
   "target": "NW-ZX300 / NW-ZX300A with Walkman One for ZX300 (package 01.10, internal 3.02)",
   "package_name": "AyaOS_NW-ZX300",
   "upstream": {

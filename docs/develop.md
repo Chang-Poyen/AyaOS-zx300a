@@ -27,6 +27,8 @@ tests/tst_tally.qml      計數器互動測試
 mkdir -p examples/counter
 ```
 
+要讓計數器隨 Sony 顯示語言切換，可先跟著下方完成單語版，再參照 [QML 四語用法](languages.md) 和 [tally 範例](../examples/tally/main.qml)。
+
 ## 第一步，取名字
 
 建立 `examples/counter/app.json`。`counter` 是機器認的識別碼，`name` 是人看到的名稱。`runtime` 決定啟動方式，`engine` 只用於顯示。

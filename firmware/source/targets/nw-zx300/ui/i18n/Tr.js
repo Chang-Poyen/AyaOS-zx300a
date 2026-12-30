@@ -26,6 +26,12 @@ function lang() {
     return detect(probe("DseeHx", "000042"), probe("IMESetting", "990007"))
 }
 
+// Stable tags shared by SD apps and the network player.
+function languageTag() {
+    var code = lang()
+    return code === "zh_CN" ? "zh-CN" : code === "zh_TW" ? "zh-TW" : code
+}
+
 function fill(text, args, from) {
     // Substitute in one pass. An app name or an SSID may itself contain "%2".
     return text.replace(/%([1-9][0-9]*)/g, function (token, n) {

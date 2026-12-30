@@ -1,6 +1,6 @@
 # 重建 AyaOS
 
-若要重建公開下載的三個檔案，請使用 [`v2026.12.30.1529` 的原始碼](https://github.com/Chang-Poyen/AyaOS-zx300a/tree/v2026.12.30.1529)。`main` 的 `2026.12.30.1827` 是四語開發版，使用不同的韌體校驗值，尚未發布 Release。
+若要重建公開下載的三個檔案，請使用 [`v2026.12.30.1529` 的原始碼](https://github.com/Chang-Poyen/AyaOS-zx300a/tree/v2026.12.30.1529)。`main` 的 `2026.12.30.1832` 是四語開發版，韌體、範例和 SDK 的校驗值已更新，尚未發布 Release。
 
 從倉庫根目錄執行。`firmware/` 已整合 [Nextman zx300-port 的 166b067e](https://github.com/kevin0216/Patchman/tree/166b067e857cb4331c563d6e458a94d98e1ba016) 和本版 AyaOS 修改。不要再套一次上游補丁。根目錄也是 SDK 的工作目錄。
 
@@ -13,6 +13,18 @@ python3 tools/package-apps.py out/apps
 ```
 
 請使用新的輸出目錄。工具會將 `GUIDE.md` 作為 SDK 裡的 `README.md`，打包[四個原始碼範例](examples)，另行交叉編譯三個原生 App。範例 ZIP 內的 `NextmanApps/` 可以直接合併至記憶卡根目錄。手動開發與測試請參閱 [SDK 入口](START-HERE.md)。
+
+## 通用啟動器 1.1
+
+[語言 API](docs/languages.md) 使用 `SdAppsPanel.qml`、`AyaNative.qml` 和 ARM 服務 `aya-apps`。修改服務後，使用 Rust 1.92、ARM musl 目標和 LLVM 重建。接著依下方說明更新韌體校驗清單。一般 App 開發只需 SDK。
+
+```sh
+export CARGO_TARGET_DIR="$PWD/out/aya-cargo"
+bash firmware/aya-apps/tools/service.sh
+cp "$CARGO_TARGET_DIR/armv7-unknown-linux-musleabihf/release/aya-apps" firmware/source/targets/nw-zx300/bin/aya-apps
+```
+
+macOS 上可使用 Qt 5 Quick Test、clang++、SDL2 及 Rust 執行 `python3 firmware/aya-apps/tests/test-sd-apps.py`。若 `qmltestrunner` 不在 PATH，可設定 `QMLTESTRUNNER`。測試以暫存目錄代替 SD 卡，在電腦上啟動四個 App，檢查語言、點按與退出。
 
 ## ZX300 SD-HX 韌體
 

@@ -29,11 +29,20 @@ m = json.loads(manifest)
 native = args.kind != "qml"
 if len(manifest) > 4096 or m.get("runtime") != ("native" if native else "qml"):
     parser.error("Check the manifest size and runtime")
-for key, limit in [("name", 24), ("version", 16), ("engine", 18)]:
-    value = m.get(key, "ARMv7" if key == "engine" else "")
+def check_text(key, value, limit):
     if (not isinstance(value, str) or not value.strip() or len(value.encode("utf-16le")) > limit*2
             or re.search(r"[<>\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", value)):
         parser.error("Invalid " + key)
+
+for key, limit in [("name", 24), ("version", 16), ("engine", 18)]:
+    check_text(key, m.get(key, "ARMv7" if key == "engine" else ""), limit)
+names = m.get("names", {})
+if (not isinstance(names, dict) or names and "en" not in names
+        or set(names) - {"en", "zh-CN", "zh-TW", "ja"}):
+    parser.error("names requires an en fallback and supports zh-CN, zh-TW and ja")
+for tag, value in names.items():
+    check_text("names." + tag, value, 24)
+
 def validate_elf(raw):
     if not 52 <= len(raw) <= 32 * 1024 * 1024 or raw[:7] != b"\x7fELF\x01\x01\x01":
         parser.error("Expected a 32-bit little-endian ELF up to 32 MiB")

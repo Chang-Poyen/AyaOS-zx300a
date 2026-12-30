@@ -45,10 +45,13 @@ static bool tap(int x,int y) {
 static bool render(const char* path) {
     unsigned ink=0xf8f6f0,bg=0x161718,gold=0xffce72;
     rect(0,0,480,598,bg);
-    text(87,21,"CALC",3,gold,2);
+    // The panel already displays the localized app name above this area.
+    if (!aya::labels_supported()) text(87,21,"CALC",3,gold,2);
     char now[]={op,0};
     text(438,21,now,3,gold);
-    text(240,58,value,strlen(value)>11?4:6,ink);
+    if (strcmp(value,"ERROR") || !aya::label(16,12,448,96,42,ink,
+            aya::tr("Error","错误","錯誤","エラー")))
+        text(240,aya::labels_supported()?39:58,value,strlen(value)>11?4:6,ink);
     for(int i=0;i<19;++i) {
         int x=i%4*120+8,y=i/4*93+124;
         bool accent=i==11||i==18;
@@ -56,8 +59,16 @@ static bool render(const char* path) {
         char s[]={keys[i],0};
         int cx=x+52;
         if(i==11){rect(cx-14,y+31,28,5,bg);rect(cx-14,y+45,28,5,bg);}
-        else if(i==15)text(cx,y+30,"DEL",3,gold);
-        else if(i==18)text(x+112,y+30,"EXIT",3,bg);
+        else if(i==0) {
+            if (!aya::label(x,y,104,81,22,gold,aya::tr("Clear","清除","清除","クリア")))
+                text(cx,y+27,"C",4,gold);
+        } else if(i==15) {
+            if (!aya::label(x,y,104,81,22,gold,aya::tr("Delete","删除","刪除","削除")))
+                text(cx,y+30,"DEL",3,gold);
+        } else if(i==18) {
+            if (!aya::label(x,y,224,81,25,bg,aya::tr("Exit","退出","離開","終了")))
+                text(x+112,y+30,"EXIT",3,bg);
+        }
         else text(cx,y+27,s,4,i<4||i%4==3?gold:ink);
     }
     return save(path);

@@ -21,7 +21,7 @@ Item {
         { key: "sdapps", label: "SD Apps", image: "net_sdapps" }
     ]
     function labelOf(d) {
-        if (d.aya) return Desk.appName(d.key.slice(4), d.label)
+        if (d.aya) return Desk.appName(d.key.slice(4), d.label, d.names)
         return d.key === "sdapps" ? Desk.t(d.label) : Tn.t(d.label)
     }
     // tile ids in the grid (Sony's are small, -1 = none)

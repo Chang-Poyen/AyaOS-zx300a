@@ -650,6 +650,58 @@ Item {
             root.viewstyle.empty_stringChanged()
             compare(title.text, "SD Apps")
             compare(pin.label, "計算機")
+
+            var icon = "data:image/png;base64,iVBORw0KGgo="
+            var saved = {key:"aya:sample", label:"Original", icon:icon, pressed:icon,
+                         names:{en:"Example", "zh-CN":"示例", ja:"サンプル"}}
+            var decoded = Desk.decode(JSON.stringify({ayaPins:[saved]}))[0]
+            compare(tiles.labelOf(decoded), "Example")
+            Tr.force("zh_CN")
+            compare(tiles.labelOf(decoded), "示例")
+            Tr.force("zh_TW")
+            compare(tiles.labelOf(decoded), "Example")
+            compare(Desk.savedNames({en:"<img>"}), undefined)
+            var content = findChild(panel, "sdContent")
+            root.viewstyle.empty_stringChanged()
+            compare(content.ayaLanguage, "zh-TW")
+            compare(content.ayaText("Hello", "你好", "", "こんにちは"), "Hello")
+        }
+
+        function test_aya_pin_locale() {
+            var path = "home-language.json"
+            put(path, '{"sdapps":0}')
+            tryVerify(function(){ fetch(path); return files[path] === '{"sdapps":0}' }, 2000)
+            var t = tilesComponent.createObject(fakeGrid, {stateUrl:dir+path})
+            leftovers.push(t)
+            t.attach(fakeGrid)
+            tryCompare(t, "loadedLayout", true, 2000)
+            var img = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            var app = {id:"sample", name:"Original", icon:img, pressed:img,
+                       names:{en:"Example", "zh-CN":"示例", ja:"サンプル"}}
+            compare(Desk.change(app,true),"")
+            tryVerify(function(){ return t.writer.readyState === XMLHttpRequest.DONE }, 2000)
+            var order = t.slots.slice()
+            var cell = order[4]
+            compare(order[3],0)
+            compare(t.get(cell).icon_name,"Example")
+            Tr.force("ja")
+            root.viewstyle.empty_stringChanged()
+            compare(t.get(cell).icon_name,"サンプル")
+            compare(t.slots,order)
+            t.destroy()
+            leftovers = []
+            wait(25)
+            var loaded = tilesComponent.createObject(fakeGrid, {stateUrl:dir+path})
+            leftovers.push(loaded)
+            loaded.attach(fakeGrid)
+            tryCompare(loaded,"loadedLayout",true,2000)
+            Tr.force("zh_CN")
+            root.viewstyle.empty_stringChanged()
+            compare(loaded.get(cell).icon_name,"示例")
+            compare(loaded.slots,order)
+            compare(Desk.pinOf("sample").label,"Original")
+            compare(Desk.change(app,false),"")
+            compare(loaded.slots,order.slice(0,4))
         }
 
         // Languages: own text, netplayd text (tm), YouTube text as is

@@ -191,6 +191,5 @@ function sony(context, id, english) {
 
 // YouTube's hl for Sony's language (netplayd's "lang" command)
 function youtubeLanguage() {
-    var l = Tr.lang()
-    return l === "zh_CN" ? "zh-CN" : l === "zh_TW" ? "zh-TW" : l === "ja" ? "ja" : "en"
+    return Tr.languageTag()
 }

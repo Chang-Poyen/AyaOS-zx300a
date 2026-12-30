@@ -14,7 +14,7 @@
 ```text
 請先解壓附上的 AyaOS-SDK-Guide.zip，若已在 SDK 根目錄就直接讀 README.md、docs/develop.md 和 docs/native.md。以 examples/tally 為起點，在新資料夾 examples/practice 做一個「練習計數」App。每點一下加 1，每 5 次顯示完成幾組，提供歸零及返回音樂庫。離開後不需保存，不存取網路。
 
-目標是 NW-ZX300A，AyaOS 通用啟動器 1.0。使用 Qt 5.3.2、Qt Quick 2.3，內容區 480 × 598。保留原範例。請寫單檔 main.qml、app.json 和兩張 220 × 88 的 Sony 風格 PNG 圖示，每張最多 8192 位元組。不要把名稱畫進圖示。
+目標是 NW-ZX300A，AyaOS 通用啟動器 1.1。請讀 docs/languages.md，在 app.json 加入 names，使用 parent.ayaText 讓按鈕和提示支援簡中、繁中、英文與日文，未知語言用英文。使用 Qt 5.3.2、Qt Quick 2.3，內容區 480 × 598。保留原範例。請寫單檔 main.qml、app.json 和兩張 220 × 88 的 Sony 風格 PNG 圖示，每張最多 8192 位元組。不要把名稱畫進圖示。
 
 請在 SDK 根目錄執行 python3 tools/build-app.py qml examples/practice out/NextmanApps。如果已存在同名輸出，另選新的空輸出目錄。只在電腦建置，不連播放器、不刷機、不寫 SD 卡。
 
@@ -24,9 +24,9 @@
 如果你想改用 SDL2，請單獨複製下面這段。兩份範本選一份即可。
 
 ```text
-請解壓 AyaOS-SDK-Guide.zip，若已解壓就從 SDK 根目錄開始，先讀 docs/native.md。為 NW-ZX300A 的 AyaOS 通用啟動器 1.0 製作「練習計數」，點一下加 1，每 5 次顯示完成幾組，可歸零和退出，不需網路或存檔。
+請解壓 AyaOS-SDK-Guide.zip，若已解壓就從 SDK 根目錄開始，先讀 docs/native.md 和 docs/languages.md。為 NW-ZX300A 的 AyaOS 通用啟動器 1.1 製作「練習計數」，點一下加 1，每 5 次顯示完成幾組，可歸零和退出，不需網路或存檔。
 
-請以 examples/tempo 和 sdk/aya.hpp 為起點，保留原始範例，在 examples/practice 實作。用 SDL2 軟體表面輸出 480 × 598 BMP，透過 aya::run 處理點按和退出。使用 runtime 為 native 的 app.json 和兩張合法圖示。不要開 SDL 視窗、接管顯示裝置或修改機內服務。
+請以 examples/tempo 和 sdk/aya.hpp 為起點，保留原始範例，在 examples/practice 實作。使用 app.json 的 names、aya::tr 和 aya::label 製作簡中、繁中、英文與日文介面，驗證英文回退並為舊啟動器保留英文按鍵。用 SDL2 軟體表面輸出 480 × 598 BMP，透過 aya::run 處理點按和退出。使用 runtime 為 native 的 app.json 和兩張合法圖示。不要開 SDL 視窗、接管顯示裝置或修改機內服務。
 
 請執行 python3 tools/build-app.py sdl2 examples/practice out/NextmanApps，確認輸出為靜態 ARMv7 Linux EABI5 的 app。另建置電腦版，驗證第一幀、點按和正常退出。請檢查點 5 次為 1 組，10 次為 2 組，歸零後次數和組數一起清零，退出時回傳 0。只在電腦建置，保留原檔及既有輸出，不連播放器或修改系統。
 
@@ -43,7 +43,7 @@
 | 想用 Rust 管理狀態和像素 | `examples/palette/main.rs` | `rust` |
 | 已經有相容的 ARM 執行檔 | [入口與通訊規格](native.md) | `native` |
 
-若需求是串流播放、背景下載或控制實體按鍵，先請 Agent 列出會依賴哪些機內服務。啟動器 1.0 只提供前景畫面、點按與退出。像網易雲那樣需要配套服務的功能，未必能只靠換 SD 檔案完成。
+若需求是串流播放、背景下載或控制實體按鍵，先請 Agent 列出會依賴哪些機內服務。啟動器提供前景畫面、文字、點按與退出。像網易雲那樣需要配套服務的功能，未必能只靠換 SD 檔案完成。
 
 ## 收件時檢查四件事
 

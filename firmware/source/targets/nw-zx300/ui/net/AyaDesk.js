@@ -57,7 +57,9 @@ function t(key, arg) { return arg === undefined ? Tr.pick(T, key) : Tr.pick(T, k
 // Keep original manifest names in home-tiles.json. Match both ID and
 // original name, so custom and renamed apps keep the author's spelling.
 var names = { calc: "Calculator", tempo: "Tap Tempo", palette: "Color Test", tally: "Counter" }
-function appName(id, name) {
+function appName(id, name, translations) {
+    if (translations && translations.en) return translations[Tr.languageTag()] || translations.en
+    // Legacy packages and shortcuts saved before localized manifests.
     var key = /^slot-[0-9][0-9]$/.test(id) ? "NetEase Music" : names[id]
     return typeof key === "string" && name === T[key][0] ? t(key) : name
 }
@@ -83,7 +85,7 @@ function change(app, add) {
     if (add) {
         if (index >= 0) return ""
         if (pins.length >= 128) return "Home is full."
-        pins.push({key: "aya:" + app.id, label: app.name, icon: app.icon, pressed: app.pressed, aya: true})
+        pins.push({key: "aya:" + app.id, label: app.name, names: app.names, icon: app.icon, pressed: app.pressed, aya: true})
         order.push(current.total)
     } else {
         if (index < 0) return ""
@@ -98,6 +100,16 @@ function change(app, add) {
 function validIcon(s) {
     return typeof s === "string" && s.length <= 10950 && /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/=]+$/.test(s)
 }
+function savedNames(data) {
+    if (!data || typeof data !== "object") return undefined
+    var out = {}, tags = ["en", "zh-CN", "zh-TW", "ja"]
+    for (var i = 0; i < tags.length; i++) {
+        var key = tags[i], s = data[key]
+        if (typeof s === "string" && s.trim() && s.length <= 24 &&
+            !/[<>\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/.test(s)) out[key] = s
+    }
+    return out.en ? out : undefined
+}
 function decode(text) {
     var out = [], seen = {}
     try {
@@ -109,7 +121,7 @@ function decode(text) {
                 || typeof p.label !== "string" || p.label.length > 24 || /[<>\x00-\x1f]/.test(p.label)
                 || !validIcon(p.icon) || !validIcon(p.pressed)) continue
             seen[p.key] = true
-            out.push({key:p.key, label:p.label, icon:p.icon, pressed:p.pressed, aya:true})
+            out.push({key:p.key, label:p.label, names:savedNames(p.names), icon:p.icon, pressed:p.pressed, aya:true})
         }
     } catch (e) {}
     return out

@@ -1,1 +1,12 @@
-{"name":"節拍測速","version":"1.0","runtime":"native","engine":"SDL2 · C++"}
+{
+  "name": "節拍測速",
+  "version": "1.1",
+  "runtime": "native",
+  "engine": "SDL2 · C++",
+  "names": {
+    "en": "Tap Tempo",
+    "zh-CN": "节拍测速",
+    "zh-TW": "節拍測速",
+    "ja": "テンポ測定"
+  }
+}

@@ -230,7 +230,7 @@ zx300_preflight() {
 # Checks #
 ##########
 exec >>/contents/Patchman-remove.log 2>&1
-echo "AyaOS 2026.12.30.1827 remover - restore Walkman One (NW-ZX300 port r43)"
+echo "AyaOS 2026.12.30.1832 remover - restore Walkman One (NW-ZX300 port r43)"
 PM=/system/vendor/patchman
 CFG=$BIN/HgrmMediaPlayerApp.appcfg
 # Sony's update screen bar, same as install.sh (failed removal leaves it)

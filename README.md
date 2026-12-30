@@ -26,6 +26,8 @@ AyaOS 基於台灣開發者 [Kevinowo 的 Nextman](https://github.com/kevin0216/
 | English | SD Apps | Refresh |
 | 日本語 | SD アプリ | 更新 |
 
+[SD App 語言 API](docs/languages.md) 隨通用啟動器 1.1 提供。QML 透過 `parent.ayaLanguage` 讀取，C++、SDL2 和 Rust 以 `aya::language()` 取得。`main` 的計算機、節拍測速和螢幕測色均已接入。原生 App 在重新開啟時套用新語言。
+
 ## 下載
 
 | 檔案 | 用途 |

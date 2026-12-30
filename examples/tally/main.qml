@@ -6,6 +6,10 @@ Rectangle {
     color: "#111315"
     property int count: 0
     signal returnToSony()
+    // The launcher supplies these bindings on the root item's parent.
+    function t(en, zhCN, zhTW, ja) {
+        return parent && typeof parent.ayaText === "function" ? parent.ayaText(en, zhCN, zhTW, ja) : en
+    }
 
     Rectangle {
         x: 20; y: 20; width: 440; height: 440; radius: 18
@@ -17,7 +21,8 @@ Rectangle {
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            y: 340; text: "點一下加 1"
+            objectName: "tallyHint"
+            y: 340; text: page.t("Tap to add 1", "点一下加 1", "點一下加 1", "タップで 1 増やす")
             color: "#ffd200"; font.pixelSize: 25
         }
         MouseArea {
@@ -27,7 +32,8 @@ Rectangle {
         }
     }
     Repeater {
-        model: ["歸零", "返回音樂庫"]
+        model: [page.t("Reset", "归零", "歸零", "リセット"),
+                page.t("Back to library", "返回音乐库", "返回音樂庫", "ライブラリーへ")]
         delegate: Rectangle {
             x: 20 + index * 226; y: 482
             width: 214; height: 92; radius: 8

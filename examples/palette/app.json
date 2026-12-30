@@ -1,1 +1,12 @@
-{"name":"螢幕測色","version":"1.0","runtime":"native","engine":"Rust"}
+{
+  "name": "螢幕測色",
+  "version": "1.1",
+  "runtime": "native",
+  "engine": "Rust",
+  "names": {
+    "en": "Color Test",
+    "zh-CN": "屏幕测色",
+    "zh-TW": "螢幕測色",
+    "ja": "画面色テスト"
+  }
+}

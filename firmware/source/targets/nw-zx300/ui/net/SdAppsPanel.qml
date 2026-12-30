@@ -1,5 +1,6 @@
 import QtQuick 2.3
 import "AyaDesk.js" as Desk
+import "../i18n/Tr.js" as Tr
 
 Rectangle {
     id: panel
@@ -20,7 +21,7 @@ Rectangle {
     property string warningCode: ""
     readonly property string warningText: warning ? t(warning, warningCode) : ""
     function t(key, arg) { return Desk.t(key, arg) + (typeof viewstyle !== "undefined" && viewstyle ? viewstyle.empty_string : "") }
-    function appName(app) { return Desk.appName(app.id, app.name) + (typeof viewstyle !== "undefined" && viewstyle ? viewstyle.empty_string : "") }
+    function appName(app) { return Desk.appName(app.id, app.name, app.names) + (typeof viewstyle !== "undefined" && viewstyle ? viewstyle.empty_string : "") }
     property string direct: ""
     property string hash: ""
     property bool pinned: false
@@ -141,7 +142,8 @@ Rectangle {
     }
     function confirm(remember) {
         if (mode !== "confirm" || !selected || !hash) return
-        send({op:"open", id:selected.id, hash:hash, remember:!!remember})
+        send({op:"open", id:selected.id, hash:hash, remember:!!remember,
+              language:content.ayaLanguage, labels:true})
     }
     Component { id: nativeComponent; AyaNative {} }
     function launch(r) {
@@ -185,7 +187,7 @@ Rectangle {
         warning = desc[code] || "Cannot read the app files. (%1)"
         if (!selected && direct) {
             var pin = Desk.pinOf(direct)
-            if (pin) selected = {id:direct, name:pin.label}
+            if (pin) selected = {id:direct, name:pin.label, names:pin.names}
         }
         pinned = !!(selected && Desk.pinOf(selected.id))
         mode = "error"
@@ -362,6 +364,12 @@ Rectangle {
     Item {
         id: content
         objectName: "sdContent"
+        // Parent API for single-file QML apps. Native apps get the same tag at open.
+        readonly property string ayaLanguage: Tr.languageTag() + (typeof viewstyle !== "undefined" && viewstyle ? viewstyle.empty_string : "")
+        function ayaText(en, zhCN, zhTW, ja) {
+            var text = ayaLanguage === "zh-CN" ? zhCN : ayaLanguage === "zh-TW" ? zhTW : ayaLanguage === "ja" ? ja : en
+            return text || en
+        }
         anchors { top: header.bottom; bottom: parent.bottom; left: parent.left; right: parent.right }
         clip: true
         visible: panel.mode === "app"

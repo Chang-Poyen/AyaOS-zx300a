@@ -437,8 +437,8 @@
       "source": "targets/nw-zx300/ui/cassette/CassettePreferences.qml"
     }
   },
-  "bundle_sha256": "d00066db6d7c603581a81f8c6ad3f1d6fedfcdef79ce82c5f13fa9a69f8062f0",
-  "bundle_size": 22043308,
+  "bundle_sha256": "e4c94881f3ed71e90590f6cb39d5012337f89becce4504a23fc296e7aee1b9a4",
+  "bundle_size": 22046620,
   "new_members": [
     {
       "name": "list-search",
@@ -677,7 +677,7 @@
       "source": "targets/nw-zx300/ui/net/LibraryTiles.qml",
       "mode": "644",
       "destination": "$ROOT/ui/net/LibraryTiles.qml",
-      "sha256": "eaa17f64715b835a257073e1bf816ab26dddc6bf8ba0be3e89efe467b798418d"
+      "sha256": "a70d499122a14bbdae122243ea7395d7c19582865d6dde2ab475c5947eddc87e"
     },
     {
       "name": "net-row",
@@ -838,7 +838,7 @@
       "source": "targets/nw-zx300/ui/i18n/Tr.js",
       "mode": "644",
       "destination": "$ROOT/ui/i18n/Tr.js",
-      "sha256": "92964dd123f9d4c6265aa364a1bed99d9874f3e6fd94ba1bca034b821baa8400"
+      "sha256": "a73576ae926c56bfb441a3153b4e466063c11c1c21e96d80e52157af789ae535"
     },
     {
       "name": "i18n-patchman",
@@ -866,7 +866,7 @@
       "source": "targets/nw-zx300/ui/net/NetText.js",
       "mode": "644",
       "destination": "$ROOT/ui/net/NetText.js",
-      "sha256": "5b1e0f47c2f55bca3916c09f129b35a262436ac14ee65701b4e3c0ee89defa4f"
+      "sha256": "360f0ce0fdf76348b91e5056c81c512b4abbe2c73caff9b29b83c36b556a1c19"
     },
     {
       "name": "net-swipe",
@@ -1098,7 +1098,7 @@
       "source": "targets/nw-zx300/ui/info/InfoVersion.js",
       "mode": "644",
       "destination": "$ROOT/ui/info/InfoVersion.js",
-      "sha256": "f12b3a7b502e483676ec3b8f9fb3b94672bb4b7ffcf30daad63796c93da17e12"
+      "sha256": "71b31290632afb732f2e8af9acc6601451ca5ab2f8f2b384bd361749417a9c36"
     },
     {
       "name": "info-art",
@@ -1505,7 +1505,7 @@
       "source": "targets/nw-zx300/ui/net/SdAppsPanel.qml",
       "mode": "644",
       "destination": "$ROOT/ui/net/SdAppsPanel.qml",
-      "sha256": "a7149490b76299877ab8ce2486e83708328593cf94fdec0f2032446a620cdc02"
+      "sha256": "cfe5e173d297e240e02b2f0a7c6f2e220c3ab89dd0a2ff58a9801cba6bb92d72"
     },
     {
       "name": "net-img-sdapps-normal",
@@ -1533,21 +1533,21 @@
       "source": "targets/nw-zx300/bin/aya-apps",
       "mode": "755",
       "destination": "$PM/aya-apps",
-      "sha256": "63175f40dc680048de299557b30025d542aaba7979ca9c4b787463a966bb784e"
+      "sha256": "0626e2a5d61eec31334f143197df413172e7d0597656363df921f24d25400a36"
     },
     {
       "name": "aya-desk",
       "source": "targets/nw-zx300/ui/net/AyaDesk.js",
       "mode": "644",
       "destination": "$ROOT/ui/net/AyaDesk.js",
-      "sha256": "928b8a9dd910f649e7a3560654ff84cc312d70ba3e49239b50066a4a732f17b5"
+      "sha256": "fdbb6c947b2f7657b67e281c120f34cd89a44a55ad1cf3c2e5b50d5b3d38d37f"
     },
     {
       "name": "aya-native",
       "source": "targets/nw-zx300/ui/net/AyaNative.qml",
       "mode": "644",
       "destination": "$ROOT/ui/net/AyaNative.qml",
-      "sha256": "f5acb6e6499c5f7e064fc1aac76a15633361a4af345d9da07aa03148a6b486b6"
+      "sha256": "ec6e3ce99800403689d8b9968bd77c70b6302e8e96a92ee59439bea663c3acd0"
     }
   ]
 }

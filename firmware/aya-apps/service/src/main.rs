@@ -29,7 +29,20 @@ struct Message {
     hash: String,
     #[serde(default)]
     remember: bool,
+    #[serde(default)]
+    language: String,
+    #[serde(default)]
+    labels: bool,
 }
+impl Message {
+    fn language(&self) -> &str {
+        match self.language.as_str() {
+            "zh-CN" | "zh-TW" | "ja" => &self.language,
+            _ => "en",
+        }
+    }
+}
+
 type Approvals = BTreeMap<String, String>;
 struct Broker {
     root: PathBuf,
@@ -95,7 +108,7 @@ impl Broker {
         }
         atomic(&self.trust, &bytes).map_err(|_| "SAVE")
     }
-    fn spawn(&self, v: &Verified, token: u32) -> Outcome<Child> {
+    fn spawn(&self, v: &Verified, m: &Message) -> Outcome<Child> {
         #[cfg(target_os = "linux")]
         let exe = {
             use std::os::fd::AsRawFd;
@@ -115,14 +128,19 @@ impl Broker {
         let mut cmd = Command::new(exe);
         cmd.current_dir(&self.work)
             .arg("--session")
-            .arg(token.to_string())
+            .arg(m.ticket.to_string())
             .env_clear()
             .env("AYA_APP_DIR", v.item.path.parent().ok_or("FILE")?)
             .env("AYA_APP_ID", &v.item.id)
+            .env("AYA_LANG", m.language())
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .process_group(0);
+        // Older panels only understand the one-line FRAME message.
+        if m.labels {
+            cmd.env("AYA_LABELS", "1");
+        }
         #[cfg(target_os = "linux")]
         unsafe {
             cmd.pre_exec(|| {
@@ -176,7 +194,7 @@ impl Broker {
                 if let Some(code) = v.code {
                     return Ok(json!({"code":code}));
                 }
-                let child = self.spawn(&v, m.ticket)?;
+                let child = self.spawn(&v, m)?;
                 self.child = Some(child);
                 Ok(json!({"native":true}))
             }
