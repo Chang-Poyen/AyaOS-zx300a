@@ -1,4 +1,9 @@
-# AyaOS · NW-ZX300 / ZX300A
+<h1 align="center">
+  <img src="assets/logo.png" width="80" height="80" alt="AyaOS Logo"><br>
+  AyaOS
+</h1>
+
+<p align="center"><strong>Sony Walkman NW-ZX300 / NW-ZX300A</strong></p>
 
 在 Sony 音樂庫首頁啟動 microSD 卡上的自製 App。長按圖示就能建立首頁捷徑，往後新增相容的 App 只需要複製到卡上、重新整理清單。
 
