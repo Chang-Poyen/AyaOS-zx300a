@@ -2,7 +2,7 @@
 
     python3 source/tools/build-zx300.py Patchman_NW-A55.zip OUTPUT_DIR --zx500-dsee DIR --cassette-art DIR [--zx300-player HgrmMediaPlayerApp_n]
 """
-import argparse, hashlib, importlib.util, io, json, pathlib, re, struct, subprocess, sys, tarfile, tempfile, zipfile, zlib
+import argparse, hashlib, importlib.util, io, json, pathlib, re, struct, subprocess, sys, tarfile, tempfile, tomllib, zipfile, zlib
 
 sys.dont_write_bytecode = True  # keep the source tree free of __pycache__
 HERE = pathlib.Path(__file__).resolve().parent.parent
@@ -252,6 +252,8 @@ def main():
     # macOS and Linux installer (adb)
     new['ayaos.sh'] = new['nextman.sh'] = (HERE / 'tools/nextman.sh').read_bytes()
     del new['manifest.json'], new['SHA256SUMS.txt']
+    with (REPO / 'aya-apps' / 'service' / 'Cargo.toml').open('rb') as cargo:
+        launcher_version = tomllib.load(cargo)['package']['version']
     pkg_manifest = {
         'name': target['name'], 'version': version, 'revision': target['revision'],
         'patchman_version': target['version'], 'build': target['build'],
@@ -270,7 +272,7 @@ def main():
                          + [n['source'] for n in overlay.get('new_members', [])],
         'device_evidence': target['device_evidence'],
         'variant': 'SD-HX',
-        'aya_apps': {'version': '1.0', 'home_shortcuts': True, 'runtimes': ['qml','native'],
+        'aya_apps': {'version': '.'.join(launcher_version.split('.')[:2]), 'home_shortcuts': True, 'runtimes': ['qml','native'],
                      'sd_directory': 'NextmanApps', 'netease_service': True, 'netease_ui_included': False},
         'device_verification': 'Local AyaOS development build. Upstream evidence applies to the base only. No on-device installation or removal has been tested.',
     }

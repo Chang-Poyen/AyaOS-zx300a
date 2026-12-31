@@ -9,13 +9,13 @@
 
 AyaOS 基於台灣開發者 [Kevinowo 的 Nextman](https://github.com/kevin0216/Patchman/tree/166b067e857cb4331c563d6e458a94d98e1ba016) 延伸開發，保留 Sony 音樂庫、DSEE HX、PEQ、Wi-Fi、YouTube Music 和 DLNA。這是社群專案，與 Sony 官方及上游專案各自獨立。
 
-[下載 2026.12.30.1529](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/tag/v2026.12.30.1529) · [刷機教學](docs/flash.md) · [安裝 App](docs/install.md) · [開發手冊](START-HERE.md) · [排錯與移除](docs/support.md)
+[下載韌體 2026.12.30.1832](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/tag/v2026.12.30.1832) · [刷機教學](docs/flash.md) · [安裝 App](docs/install.md) · [開發手冊](START-HERE.md) · [排錯與移除](docs/support.md)
 
 > **刷機前請先核對底層韌體。** 本版適用於已安裝 **Walkman One for ZX300 01.10** 的 NW-ZX300／NW-ZX300A，使用一般播放器模式。只看到 `3.02` 無法確認相容性。先備份，再依[完整步驟](docs/flash.md)操作。整包安裝與移除仍待真機驗證。
 
 ## 介面語言
 
-**`main` 開發版**已加入簡體中文、繁體中文、English 和日本語。下方的 `1529` 下載包仍是原版，尚未包含這次更新。
+**AyaOS 2026.12.30.1832** 支援簡體中文、繁體中文、English 和日本語。
 
 在 Walkman 的「設定 → 語言」切換語言即可。AyaOS 的首頁捷徑、SD 應用、設定與網路播放介面會跟著切換。遇到其他語言或缺少翻譯時，AyaOS 會顯示英文。歌曲、檔名與自訂 App 名稱保持原樣，選裝 App 內的介面由作者決定。
 
@@ -30,11 +30,13 @@ AyaOS 基於台灣開發者 [Kevinowo 的 Nextman](https://github.com/kevin0216/
 
 ## 下載
 
-| 檔案 | 用途 |
-| --- | --- |
-| [AyaOS_NW-ZX300.zip](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/download/v2026.12.30.1529/AyaOS_NW-ZX300.zip) | SD-HX 系統韌體，含 Windows、macOS 和 Linux 安裝及移除工具 |
-| [AyaOS-Examples.zip](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/download/v2026.12.30.1529/AyaOS-Examples.zip) | 已編譯的計算機、節拍測速、螢幕測色，可直接複製到記憶卡 |
-| [AyaOS-SDK-Guide.zip](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/download/v2026.12.30.1529/AyaOS-SDK-Guide.zip) | 繁體中文手冊、原始碼、建置工具、測試及 ARM SDL2 靜態庫 |
+本次更新韌體。SDK 與範例下載包沿用 1529 版。需要四語範例的開發者可從[原始碼](examples)依照[建置說明](BUILDING.md)編譯。
+
+| 檔案 | 版本 | 用途 |
+| --- | --- | --- |
+| [AyaOS_NW-ZX300.zip](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/download/v2026.12.30.1832/AyaOS_NW-ZX300.zip) | 1832 | SD-HX 系統韌體，含 Windows、macOS 和 Linux 安裝及移除工具 |
+| [AyaOS-Examples.zip](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/download/v2026.12.30.1529/AyaOS-Examples.zip) | 1529 | 已編譯的計算機、節拍測速、螢幕測色，可直接複製到記憶卡 |
+| [AyaOS-SDK-Guide.zip](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/download/v2026.12.30.1529/AyaOS-SDK-Guide.zip) | 1529 | 繁體中文手冊、原始碼、建置工具、測試及 ARM SDL2 靜態庫 |
 
 [SHA-256 校驗值](SHA256SUMS) · [所有版本](https://github.com/Chang-Poyen/AyaOS-zx300a/releases)
 

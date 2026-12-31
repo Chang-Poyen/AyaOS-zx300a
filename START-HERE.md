@@ -2,7 +2,7 @@
 
 把這個目錄當作工作區。從 [Agent 開發範本](docs/agent.md) 或 [手寫第一個 App](docs/develop.md) 開始。要製作 C++、Rust 或 SDL2 App，請看[原生程式與格式](docs/native.md)。
 
-要跟隨 Sony 介面語言，請看[四語開發與相容性](docs/languages.md)。自動切換需要啟動器 1.1，1529 的公開下載尚未包含這項功能。
+要跟隨 Sony 介面語言，請看[四語開發與相容性](docs/languages.md)。自動切換需要 1832 韌體內建的啟動器 1.1，以及支援四語的 App。
 
 SDK 附有四個範例的原始碼，請在 examples 下另建資料夾開發。可部署的目錄為 `NextmanApps/<id>/`。編譯器需另行準備。SDL2 的授權在 sdl-arm/LICENSE.txt。
 

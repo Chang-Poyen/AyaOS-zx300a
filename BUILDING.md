@@ -1,6 +1,6 @@
 # 重建 AyaOS
 
-若要重建公開下載的三個檔案，請使用 [`v2026.12.30.1529` 的原始碼](https://github.com/Chang-Poyen/AyaOS-zx300a/tree/v2026.12.30.1529)。`main` 的 `2026.12.30.1832` 是四語開發版，韌體、範例和 SDK 的校驗值已更新，尚未發布 Release。
+重建最新韌體請使用 [`v2026.12.30.1832`](https://github.com/Chang-Poyen/AyaOS-zx300a/tree/v2026.12.30.1832)。若要重建下載頁上的 SDK、範例或舊版韌體，請使用 [`v2026.12.30.1529`](https://github.com/Chang-Poyen/AyaOS-zx300a/tree/v2026.12.30.1529)。1832 的 SDK 和範例原始碼已加入四語支援。
 
 從倉庫根目錄執行。`firmware/` 已整合 [Nextman zx300-port 的 166b067e](https://github.com/kevin0216/Patchman/tree/166b067e857cb4331c563d6e458a94d98e1ba016) 和本版 AyaOS 修改。不要再套一次上游補丁。根目錄也是 SDK 的工作目錄。
 
@@ -52,7 +52,7 @@ python3 -I -B firmware/source/tools/build-zx300.py \
 
 `cassette-art.py` 只讀取安裝程式中的磁帶資源。磁帶圖的編碼會影響校驗結果。本版採用的十張圖有八張直接符合上游校驗值，`tape-chf.png` 與 `tape-metal_master.png` 使用本版重建值。請以本版的 `--check` 結果為準。
 
-## 驗證四語開發版
+## 驗證四語介面
 
 [Tr.js](firmware/source/targets/nw-zx300/ui/i18n/Tr.js) 讀取 Sony 已載入的 Qt 翻譯。翻譯表用英文作為鍵，值依序為繁體中文、日文、簡體中文。新增文字時請保留 `%1` 等代入欄位。Sony 的翻譯服務可以晚於頁面載入，顯示文字的 QML 綁定要讀取 `viewstyle.empty_string` 才能隨語言切換。詳見[移植筆記](firmware/source/docs/ZX300-PORT.md)。
 
@@ -65,8 +65,8 @@ cargo test --locked --manifest-path firmware/netplay-zx300/Cargo.toml -- --skip 
 
 若修改 `netplayd`，需先用 [build-static.sh](firmware/netplay-zx300/build-static.sh) 重建 ARM 版，把產物更新至 `firmware/source/targets/nw-zx300/bin/netplayd`。變更韌體內容後，在上方的 `pin-zx300.py` 指令把 `--check` 暫時改為 `--no-build` 以更新清單，再用 `--check` 核對。僅驗證或重建未修改的原始碼時，保留 `--check` 即可。
 
-## 核對 1529 的三個下載檔
+## 核對下載檔
 
-同版的成品、SDK 與範例都可用 [SHA256SUMS](SHA256SUMS) 核對。把三個 ZIP 和校驗檔放在同一資料夾，在該處執行 `shasum -a 256 -c SHA256SUMS`。Windows 可使用 PowerShell 的 `Get-FileHash -Algorithm SHA256 *.zip` 比對。
+本版 [SHA256SUMS](SHA256SUMS) 對應 1832 韌體、1529 SDK 與 1529 範例。若只下載韌體，可執行 `shasum -a 256 AyaOS_NW-ZX300.zip`，與第一行比對。把三個 ZIP 和校驗檔放在同一資料夾，在該處執行 `shasum -a 256 -c SHA256SUMS`。Windows 可使用 PowerShell 的 `Get-FileHash -Algorithm SHA256 *.zip` 比對。
 
-1529 已在 Mac 驗證重建的三份 ZIP 逐位元組一致。韌體已核對安裝與移除腳本、201 個內含元件和兩個 UPG。三個原生範例已在 NW-ZX300A 測試顯示、點按及退出。1529 整包安裝和移除仍待實機測試。請參閱[刷入與還原說明](docs/flash.md)。
+1832 韌體在 Mac 重建後逐位元組一致，已核對安裝與移除腳本、201 個內含元件和兩個 UPG。整包安裝和移除仍待實機測試。請參閱[刷入與還原說明](docs/flash.md)。
