@@ -2,15 +2,25 @@
 
 在 Walkman「設定 → 語言」選擇語言即可。**AyaOS 2026.12.30.1832、通用啟動器 1.1** 起，App 可直接使用啟動器提供的語言。語言來自 Sony 的介面翻譯，離線也可用。切換鍵盤、地區或 Wi-Fi 不會變更它。
 
-| Sony 介面 | SDK 代碼 | 計算機的退出鍵 |
+| Sony 介面 | SDK 代碼 | 四語計算機的退出鍵 |
 | --- | --- | --- |
 | English | `en` | Exit |
 | 简体中文 | `zh-CN` | 退出 |
-| 繁體中文 | `zh-TW` | 離開 |
-| 日本語 | `ja` | 終了 |
+| 繁體中文 | `zh-TW` | `離開` |
+| 日本語 | `ja` | `終了` |
 | 其他或無法辨識 | `en` | Exit |
 
 舊版 1529 使用啟動器 1.0。僅複製新版 App 到舊系統時，原生範例沿用英文按鍵或圖示，QML 計數器顯示英文，清單名稱沿用 `name`。要自動切換四語需先裝支援 1.1 的系統。之後新增 App 只需要更新記憶卡上的檔案。
+
+## 取得四語 SDK 和範例
+
+**先確認版本。** 下載區的 `AyaOS-SDK-Guide.zip` 和 `AyaOS-Examples.zip` 來自 1529。要使用本章的 API，請用 [1832 原始碼](https://github.com/Chang-Poyen/AyaOS-zx300a/tree/v2026.12.30.1832)。從 GitHub 的 **Code → Download ZIP** 下載並解壓，在有 `tools/package-apps.py` 的目錄開啟終端機。
+
+- **請 Agent 開發**或只想打包 SDK，請用 Python 3.11 執行 `python3 tools/package-apps.py out/sdk --sdk-only`。交給 Agent 的檔案是 `out/sdk/AyaOS-SDK-Guide.zip`。解壓後應有 `docs/languages.md`。這一步不用 ARM 編譯器。
+- **自己寫 App** 時，也可直接在原始碼根目錄開發。請保留 `tools/`、`sdk/` 和 `examples/` 的相對位置。
+- **要試三個四語範例**，請按[原生開發](native.md)準備 Zig 和 Rust 工具鏈，再執行 `python3 tools/package-apps.py out/apps`。解壓 `out/apps/AyaOS-Examples.zip`，依照[安裝步驟](install.md)複製選定的 App。兩個打包命令都需要新的輸出目錄。
+
+在播放器上切換語言後，重新開啟新版計算機。英文顯示 `Exit`，日文顯示 `終了`。若只有清單換了語言，請核對卡上的 App 版本。系統無法替作者補上缺少的翻譯。
 
 ## 讓名稱出現在 SD 清單和首頁捷徑
 

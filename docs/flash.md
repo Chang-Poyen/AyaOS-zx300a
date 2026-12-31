@@ -1,6 +1,10 @@
 # 刷入 AyaOS 與首次啟動
 
-這一章適用於已安裝 **Walkman One for ZX300 01.10** 的 NW-ZX300 和 NW-ZX300A。[下載 2026.12.30.1832 韌體](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/tag/v2026.12.30.1832)，內建通用啟動器 1.1 和首頁快捷方式。只想新增 App，而且已有兩欄清單，可以直接看[安裝 SD 應用](install.md)。
+這一章適用於已安裝 **Walkman One for ZX300 01.10** 的 NW-ZX300 和 NW-ZX300A。[AyaOS 2026.12.30.1832](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/tag/v2026.12.30.1832) 內建通用啟動器 1.1 和首頁快捷方式。**整包安裝與移除仍待真機驗證，請先備份。**
+
+**從 1529 更新前**，請先在「播放器資訊」核對版本。兩版都有兩欄清單。只想[安裝一般 App](install.md) 時可沿用 1529。要使用四語介面和 SD App 語言功能，請下載 1832 韌體。兩個版本的檔名相同，請分開解壓並保存各自的移除工具。
+
+核對下載的 `AyaOS_NW-ZX300.zip` 時，請比對 [1832 發布頁](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/tag/v2026.12.30.1832) 的 SHA-256。macOS 可用 `shasum -a 256 AyaOS_NW-ZX300.zip`，Linux 可用 `sha256sum AyaOS_NW-ZX300.zip`，Windows PowerShell 可用 `Get-FileHash .\AyaOS_NW-ZX300.zip -Algorithm SHA256`。結果不符時請停止安裝，重新下載。
 
 ## 1　確認機型、版本和備份
 
@@ -45,7 +49,7 @@ adb devices
 sh ayaos.sh install -n
 ```
 
-播放器旁應顯示 `device`。確認套件版本為 `2026.12.30.1832`、機型與電量正確，最後出現 `Checks passed, nothing changed`。此時還沒有刷入。主機預檢通過後，機內更新程式仍會核對播放器版本和可用空間。
+播放器旁應顯示 `device`。請核對 `Package: AyaOS 2026.12.30.1832`。`installed` 顯示播放器目前的版本，更新前可能仍為 1529。確認機型與電量正確，最後出現 `Checks passed, nothing changed`。此時還沒有刷入。主機預檢通過後，機內更新程式仍會核對播放器版本和可用空間。
 
 **確定要安裝時**，在同一目錄執行下列指令。工具詢問時輸入 `y` 再按 Return。若要取消，在確認提示直接按 Return。
 
@@ -60,10 +64,11 @@ sh ayaos.sh install
 1. 確認更新完成。若電腦重新掛載了磁碟，先安全退出。拔掉 USB，解除 **HOLD**，完全關機，再在未接線時開機。
 2. 等 Sony 音樂庫出現，接上有線耳機，先播放一首本機 PCM 或 FLAC，再進行下一次重新啟動。這能讓 PEQ 完成初次播放檢查。
 3. 查看「播放器資訊」。完整刷入後應顯示 **AyaOS 2026.12.30.1832**。從音樂庫首頁開啟「SD 應用」，試按「重新整理」。卡上沒有 App 時可以是空清單。
-4. 依照[安裝 SD 應用](install.md)複製計算機，測試啟動、退出及建立首頁快捷方式。平常新增 App 不必再刷機。
-5. 若之後不使用 ADB，可將 `CFW/settings.txt` 的設定改回 `ADB=2`，安全退出並重新開機。
+4. 在 Sony「設定 → 語言」切換語言後，確認「SD 應用」的入口文字。舊範例仍可使用。要確認 App 也收到語言，請按[四語說明](languages.md)測試。
+5. 依照[安裝 SD 應用](install.md)複製計算機，測試啟動、退出及建立首頁快捷方式。平常新增 App 不必再刷機。
+6. 若之後不使用 ADB，可將 `CFW/settings.txt` 的設定改回 `ADB=2`，安全退出並重新開機。
 
-![完整刷入後的播放器資訊與版本號，Mac Qt 預覽](images/credits.png)
+![播放器資訊應顯示 AyaOS 2026.12.30.1832，Mac Qt 預覽](images/credits.png)
 
 若先前只在 1122 上更新啟動器和網易雲返回功能，版本號可能仍是 1122。可用兩欄清單和長按選單確認啟動器是否可用。
 

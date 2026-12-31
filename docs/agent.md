@@ -4,7 +4,7 @@
 
 ## 準備兩樣東西
 
-1. **開發包。** 取本手冊附的 `AyaOS-SDK-Guide.zip`。若使用聊天型 Agent，直接附上 ZIP。若使用 Codex 等能編輯本機檔案的 Agent，請解壓到全新目錄，選有 `README.md`、`tools/`、`sdk/`、`examples/` 的那一層作為工作區。
+1. **開發包。** 以下範本使用啟動器 1.1 的四語 API。請按[四語 SDK 取得步驟](languages.md)打包 `out/sdk/AyaOS-SDK-Guide.zip`，確認裡面有 `docs/languages.md`。下載區的 1529 SDK 缺少這些功能。若使用聊天型 Agent，直接附上 ZIP。若使用 Codex 等能編輯本機檔案的 Agent，請解壓到全新目錄，選有 `README.md`、`tools/`、`sdk/`、`examples/` 的那一層作為工作區。
 2. **你要改的東西。** 新 App 只需要需求。改舊 App 時，附上你有權修改的原始碼、圖示或必要資源。只有 `app` 執行檔時，先向作者找原始碼。別上傳整張 SD 卡、韌體備份、登入資料、Cookies 或驗證碼。
 
 ## 直接貼給 Agent
@@ -12,7 +12,7 @@
 先用「每次練習做幾組」試一次。想換題目，改第一段的目標和最後一段的驗收動作即可。
 
 ```text
-請先解壓附上的 AyaOS-SDK-Guide.zip，若已在 SDK 根目錄就直接讀 README.md、docs/develop.md 和 docs/native.md。以 examples/tally 為起點，在新資料夾 examples/practice 做一個「練習計數」App。每點一下加 1，每 5 次顯示完成幾組，提供歸零及返回音樂庫。離開後不需保存，不存取網路。
+請使用含 docs/languages.md 的 AyaOS SDK。先解壓附上的 ZIP，若已在 SDK 根目錄則直接讀 docs/develop.md 和 docs/native.md。若缺少 docs/languages.md，請先指出版本不符。以 examples/tally 為起點，在新資料夾 examples/practice 做一個「練習計數」App。每點一下加 1，每 5 次顯示完成幾組，提供歸零及返回音樂庫。離開後不需保存，不存取網路。
 
 目標是 NW-ZX300A，AyaOS 通用啟動器 1.1。請讀 docs/languages.md，在 app.json 加入 names，使用 parent.ayaText 讓按鈕和提示支援簡中、繁中、英文與日文，未知語言用英文。使用 Qt 5.3.2、Qt Quick 2.3，內容區 480 × 598。保留原範例。請寫單檔 main.qml、app.json 和兩張 220 × 88 的 Sony 風格 PNG 圖示，每張最多 8192 位元組。不要把名稱畫進圖示。
 
@@ -24,7 +24,7 @@
 如果你想改用 SDL2，請單獨複製下面這段。兩份範本選一份即可。
 
 ```text
-請解壓 AyaOS-SDK-Guide.zip，若已解壓就從 SDK 根目錄開始，先讀 docs/native.md 和 docs/languages.md。為 NW-ZX300A 的 AyaOS 通用啟動器 1.1 製作「練習計數」，點一下加 1，每 5 次顯示完成幾組，可歸零和退出，不需網路或存檔。
+請使用含 docs/languages.md 的 AyaOS SDK。先解壓附上的 ZIP，從 SDK 根目錄讀 docs/native.md 和 docs/languages.md。若缺少後者，請先指出版本不符。為 NW-ZX300A 的 AyaOS 通用啟動器 1.1 製作「練習計數」，點一下加 1，每 5 次顯示完成幾組，可歸零和退出，不需網路或存檔。
 
 請以 examples/tempo 和 sdk/aya.hpp 為起點，保留原始範例，在 examples/practice 實作。使用 app.json 的 names、aya::tr 和 aya::label 製作簡中、繁中、英文與日文介面，驗證英文回退並為舊啟動器保留英文按鍵。用 SDL2 軟體表面輸出 480 × 598 BMP，透過 aya::run 處理點按和退出。使用 runtime 為 native 的 app.json 和兩張合法圖示。不要開 SDL 視窗、接管顯示裝置或修改機內服務。
 

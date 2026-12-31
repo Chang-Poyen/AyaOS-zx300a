@@ -9,7 +9,7 @@
 
 AyaOS 基於台灣開發者 [Kevinowo 的 Nextman](https://github.com/kevin0216/Patchman/tree/166b067e857cb4331c563d6e458a94d98e1ba016) 延伸開發，保留 Sony 音樂庫、DSEE HX、PEQ、Wi-Fi、YouTube Music 和 DLNA。這是社群專案，與 Sony 官方及上游專案各自獨立。
 
-[下載韌體 2026.12.30.1832](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/tag/v2026.12.30.1832) · [刷機教學](docs/flash.md) · [安裝 App](docs/install.md) · [開發手冊](START-HERE.md) · [排錯與移除](docs/support.md)
+[線上使用與開發手冊](https://ayaos.poyen520.com/guide/zh-hant/) · [下載韌體 2026.12.30.1832](https://github.com/Chang-Poyen/AyaOS-zx300a/releases/tag/v2026.12.30.1832) · [刷機教學](docs/flash.md) · [安裝 App](docs/install.md) · [開發手冊](START-HERE.md) · [排錯與移除](docs/support.md)
 
 > **刷機前請先核對底層韌體。** 本版適用於已安裝 **Walkman One for ZX300 01.10** 的 NW-ZX300／NW-ZX300A，使用一般播放器模式。只看到 `3.02` 無法確認相容性。先備份，再依[完整步驟](docs/flash.md)操作。整包安裝與移除仍待真機驗證。
 
@@ -30,7 +30,7 @@ AyaOS 基於台灣開發者 [Kevinowo 的 Nextman](https://github.com/kevin0216/
 
 ## 下載
 
-本次更新韌體。SDK 與範例下載包沿用 1529 版。需要四語範例的開發者可從[原始碼](examples)依照[建置說明](BUILDING.md)編譯。
+本次更新韌體。SDK 與範例下載包沿用 1529 版。要讓 App 隨系統切換語言，請先[取得四語 SDK](docs/languages.md)，再依照[建置說明](BUILDING.md)編譯。
 
 | 檔案 | 版本 | 用途 |
 | --- | --- | --- |
